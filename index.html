@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#51439a">
-  <meta name="description" content="國小四年級學習小書房：四則運算應用題與康軒國語四上第7～12課成語。選擇今天的練習，慢慢想、輕鬆學。">
+  <meta name="description" content="國小四年級學習小書房：四則運算應用題與康軒國語四上與四下成語。選擇今天的練習，慢慢想、輕鬆學。">
   <title>學習小書房｜四則運算與成語</title>
   <style>
     :root { color-scheme: light; --ink: #28243c; --muted: #625f74; --purple: #51439a; --green: #17624f; --border: #dfdce9; }
@@ -32,6 +32,7 @@
     .tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 28px; list-style: none; }
     .tags li { padding: 4px 11px; background: var(--tint); border-radius: 7px; color: var(--accent); font-size: 14px; }
     .start { display: inline-flex; justify-content: center; align-items: center; min-height: 49px; margin-top: auto; padding: 10px 22px; border-radius: 11px; background: var(--accent); color: white; font-size: 17px; font-weight: 700; text-decoration: none; }
+    .study-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
     .start:hover { filter: brightness(.9); }
     a:focus-visible { outline: 3px solid #b57b0a; outline-offset: 5px; }
     .tip { display: flex; gap: 12px; padding: 20px 23px; border-radius: 14px; margin: 29px 0 0; background: #eeecf6; color: var(--muted); font-size: 16px; }
@@ -48,7 +49,7 @@
       .subjects { grid-template-columns: 1fr; gap: 19px; }
       .subject { padding: 26px; }
       h2 { font-size: 26px; }
-      .start { width: 100%; }
+      .start, .study-links { width: 100%; }
       .tip { display: block; padding: 18px 20px; }
       .tip strong { display: block; margin-bottom: 5px; }
     }
@@ -71,10 +72,14 @@
         <a class="start" href="./arithmetic.html">開始四則運算練習</a>
       </section>
       <section class="subject chinese" aria-labelledby="chinese-title">
-        <div class="subject-head"><span class="subject-icon" aria-hidden="true">語</span><div><p class="subject-label">國語 · 康軒四上第 7～12 課</p><h2 id="chinese-title">成語小書房</h2></div></div>
+        <div class="subject-head"><span class="subject-icon" aria-hidden="true">語</span><div><p class="subject-label">國語 · 康軒四年級</p><h2 id="chinese-title">成語小書房</h2></div></div>
         <p class="description">把四個字的意思用簡單的話讀懂，再讀生活例句，試著說一句自己的句子。</p>
-        <ul class="tags" aria-label="成語學習內容"><li>36 個成語</li><li>白話解釋</li><li>72 個例句</li></ul>
-        <a class="start" href="./idioms.html">開始成語學習</a>
+        <ul class="tags" aria-label="成語學習內容"><li>白話解釋</li><li>生活例句</li></ul>
+        <nav class="study-links" aria-label="成語學習課次">
+          <a class="start" href="./idioms.html">四上 7～12 課</a>
+          <a class="start" href="./idioms-grade4b-1-6.html">四下 1～6 課</a>
+          <a class="start" href="./idioms-grade4b-7-12.html">四下 7～12 課</a>
+        </nav>
       </section>
     </div>
     <aside class="tip"><strong>學習小提醒</strong><span>先自己想一想，再看解說。學會之後，試著用自己的話說給家人聽。</span></aside>
