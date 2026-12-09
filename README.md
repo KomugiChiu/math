@@ -1,8 +1,14 @@
-# 國小四年級四則運算
+# 學習小書房
+
+學習首頁：**<https://komugichiu.github.io/study/>**
+
+提供四則運算與國語成語兩個學習主題，首頁及兩個主題頁均有導覽連結。
+
+## 國小四年級四則運算
 
 繁體中文數學應用題練習網頁，共 10 題。先找出數量關係，再列出合併算式。
 
-線上練習：**<https://komugichiu.github.io/math/>**
+線上練習：**<https://komugichiu.github.io/study/arithmetic.html>**
 
 每題有兩個獨立按鈕：
 
@@ -19,14 +25,16 @@
 
 ## 檔案
 
-- `index.html`：包含所有題目、樣式與互動程式，無外部依賴。
+- `index.html`：學習首頁，連到兩個主題。
+- `arithmetic.html`：四則運算練習，包含所有題目、樣式與互動程式。
+- `idioms.html`：成語小書房，包含全部成語、釋義與例句。
 
 已啟用 GitHub Pages，發布來源為 `main` 分支的 `/ (root)`。更新並推送至 `main` 後，GitHub 會自動重新發布網站。
 
 
 ## 國語成語小書房
 
-線上閱讀：**<https://komugichiu.github.io/math/idioms.html>**
+線上閱讀：**<https://komugichiu.github.io/study/idioms.html>**
 
 康軒版國語四年級上學期第 7～12 課，共 36 個成語。每個成語有公開教學資料中的教材對應釋義、國小程度的原創白話說明，以及兩個原創生活例句（合計 72 句）。
 
