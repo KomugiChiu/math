@@ -2,6 +2,8 @@
 
 繁體中文數學應用題練習網頁，共 10 題。先找出數量關係，再列出合併算式。
 
+線上練習：**<https://komugichiu.github.io/math/>**
+
 每題有兩個獨立按鈕：
 
 - **打開正確算式**：顯示合併算式、答案與單位。
@@ -19,4 +21,4 @@
 
 - `index.html`：包含所有題目、樣式與互動程式，無外部依賴。
 
-如需使用 GitHub Pages，可在儲存庫 **Settings → Pages** 選擇 **Deploy from a branch**，來源設定為 `main` 分支的 `/ (root)`。
+已啟用 GitHub Pages，發布來源為 `main` 分支的 `/ (root)`。更新並推送至 `main` 後，GitHub 會自動重新發布網站。
