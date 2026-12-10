@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#51439a">
-  <meta name="description" content="國小四年級學習小書房：四則運算應用題與康軒國語四上與四下成語。選擇今天的練習，慢慢想、輕鬆學。">
-  <title>學習小書房｜四則運算與成語</title>
+  <meta name="description" content="國小四年級學習小書房：四則運算應用題、三角形與康軒國語四上與四下成語。選擇今天的練習，慢慢想、輕鬆學。">
+  <title>學習小書房｜四則運算、三角形與成語</title>
   <style>
     :root { color-scheme: light; --ink: #28243c; --muted: #625f74; --purple: #51439a; --green: #17624f; --border: #dfdce9; }
     * { box-sizing: border-box; }
@@ -24,6 +24,7 @@
     .subjects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
     .subject { --accent: var(--green); --tint: #e7f2ed; display: flex; flex-direction: column; align-items: flex-start; padding: 32px; border: 1px solid var(--border); border-radius: 22px; background: #fff; box-shadow: 0 4px 16px #28243c04; }
     .subject.chinese { --accent: var(--purple); --tint: #efecfb; }
+    .subject.triangle { --accent: #b45309; --tint: #fef3c7; }
     .subject-head { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
     .subject-icon { width: 60px; height: 60px; flex-shrink: 0; display: grid; place-items: center; background: var(--tint); border-radius: 17px; color: var(--accent); font-size: 35px; font-weight: 750; }
     .subject-label { color: var(--accent); font-size: 14px; font-weight: 750; margin: 0; }
@@ -62,7 +63,7 @@
     <section class="hero" aria-labelledby="page-title">
       <p class="eyebrow">每天學一點，慢慢變熟練</p>
       <h1 id="page-title">今天，<br><span>想練習哪一個？</span></h1>
-      <p class="intro">讀懂一道題，認識一個成語。<br>選一個主題開始，用自己的步調，把每個小地方想清楚。</p>
+      <p class="intro">讀懂一道題，認識一個成語，想清楚一個三角形。<br>選一個主題開始，用自己的步調，把每個小地方想清楚。</p>
     </section>
     <div class="subjects" aria-label="學習主題">
       <section class="subject" aria-labelledby="math-title">
@@ -70,6 +71,12 @@
         <p class="description">先讀題、想想數量關係，再打開正確算式與解說，練習用一個算式解題。</p>
         <ul class="tags" aria-label="四則運算內容"><li>10 道應用題</li><li>合併算式</li><li>步驟解說</li></ul>
         <a class="start" href="./arithmetic.html">開始四則運算練習</a>
+      </section>
+      <section class="subject triangle" aria-labelledby="triangle-title">
+        <div class="subject-head"><span class="subject-icon" aria-hidden="true">△</span><div><p class="subject-label">數學 · 南一四上第五單元</p><h2 id="triangle-title">三角形小書房</h2></div></div>
+        <p class="description">認識正三角形與等腰直角三角形，用交集分類、切一切拼一拼、對摺剪紙來想清楚。</p>
+        <ul class="tags" aria-label="三角形學習內容"><li>正三角形</li><li>等腰直角三角形</li><li>對摺剪紙實驗室</li><li>小測驗</li></ul>
+        <a class="start" href="./triangles.html">開始認識三角形</a>
       </section>
       <section class="subject chinese" aria-labelledby="chinese-title">
         <div class="subject-head"><span class="subject-icon" aria-hidden="true">語</span><div><p class="subject-label">國語 · 康軒四年級</p><h2 id="chinese-title">成語小書房</h2></div></div>
