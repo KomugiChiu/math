@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#51439a">
+<title>四上成語測驗｜學習小書房</title>
+<style>
+:root{color-scheme:light;--accent:#51439a;--ink:#26233a;--muted:#625f74;--line:#d8d1e9;--light:#f0ecfa;--paper:#fff;--bg:#f7f7fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1.08rem/1.65 system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}a{color:var(--accent);text-underline-offset:.22em}a:focus-visible,button:focus-visible{outline:3px solid #ac6209;outline-offset:3px}
+.wrap{width:min(100% - 2rem,43rem);margin-inline:auto}header{background:var(--paper);border-bottom:1px solid var(--line)}nav{display:flex;gap:.5rem 1.2rem;flex-wrap:wrap;padding:.8rem 0;font-size:.94rem}
+main{padding:clamp(1.4rem,5vw,3rem) 0 2.5rem}h1,h2,p{margin:0}h1{font-size:clamp(1.65rem,6vw,2.6rem);line-height:1.25;margin:.3rem 0 .7rem}h2{line-height:1.55;font-size:clamp(1.14rem,4.5vw,1.42rem)}.eyebrow{color:var(--accent);font-size:.9rem;font-weight:750;letter-spacing:.06em}.muted{color:var(--muted)}
+.panel{margin-top:1.25rem;background:var(--paper);border:1px solid var(--line);border-radius:1rem;padding:clamp(.85rem,4vw,1.65rem);overflow-wrap:break-word}
+.progress{display:flex;justify-content:space-between;gap:.5rem;font-size:.9rem;font-weight:700}progress{display:block;width:100%;height:.65rem;margin:.4rem 0 1rem;accent-color:var(--accent)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin:1rem 0}.choices button,.action{min-height:48px;border-radius:.65rem;font:inherit;font-weight:700;cursor:pointer;padding:.55rem .8rem}
+.choices button{text-align:left;background:var(--light);border:1px solid var(--line);color:var(--ink)}.choices button:not(:disabled):hover{border-color:var(--accent)}.choices button:disabled{cursor:default;opacity:1}.choices button[data-result="correct"]{background:#e4f4e8;border-color:#589367;color:#19562c}.choices button[data-result="incorrect"]{background:#fce9e8;border-color:#b7635d;color:#822f29}
+.feedback:not(:empty){background:#f6f3fc;border-radius:.65rem;padding:.7rem .85rem;margin-bottom:.8rem}.action{color:white;background:var(--accent);border:1px solid var(--accent)}.action:disabled{color:var(--muted);background:#eeecf2;border-color:var(--line);cursor:default}.actions{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}.summary{margin:.45rem 0 1rem}
+[hidden]{display:none!important}@media(max-width:35rem){.choices{grid-template-columns:1fr}}
+.lesson-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.65rem;margin-top:1rem}.lesson-card{display:flex;flex-direction:column;justify-content:center;min-height:3.5rem;text-decoration:none;padding:.65rem .8rem;border-radius:.65rem;border:1px solid var(--line);background:var(--light);font-weight:700}.lesson-card:hover{border-color:var(--accent)}.lesson-card small{font-weight:600;color:var(--muted)}.nav-row{margin-bottom:.55rem}.lesson-info{margin-bottom:.75rem}
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="學習導覽"><a href="./index.html" data-offline="https://komugichiu.github.io/study/">學習首頁</a><a href="./idioms-quiz-grade4b.html">四下成語測驗</a></nav></header>
+<main class="wrap">
+<p class="eyebrow">康軒國語四上 · 第 7～12 課</p>
+<h1>四上成語測驗</h1>
+<p class="muted">先選一課。每課 6 題，每題 4 個選項都來自該課。</p>
+<noscript><p class="panel">請開啟 JavaScript 後再選課作答。</p></noscript>
+<section class="panel" id="menu" aria-labelledby="menu-title">
+<h2 id="menu-title" tabindex="-1">選擇課次</h2>
+<div class="lesson-list"><a class="lesson-card" href="#lesson-7"><small>第 7 課</small>美味的一堂課</a>
+<a class="lesson-card" href="#lesson-8"><small>第 8 課</small>建築界的長頸鹿</a>
+<a class="lesson-card" href="#lesson-9"><small>第 9 課</small>請到我的家鄉來</a>
+<a class="lesson-card" href="#lesson-10"><small>第 10 課</small>奇幻旋律</a>
+<a class="lesson-card" href="#lesson-11"><small>第 11 課</small>兔子先生等等我</a>
+<a class="lesson-card" href="#lesson-12"><small>第 12 課</small>老鞋匠和小精靈</a></div>
+</section>
+<section class="panel" id="quiz" aria-labelledby="question" hidden>
+<p class="nav-row"><a href="#lessons">返回選課</a></p>
+<p id="lesson-info" class="eyebrow lesson-info"></p>
+<div class="progress"><span id="count"></span><span id="score"></span></div>
+<progress id="progress" aria-label="作答進度" max="6" value="0"></progress>
+<h2 id="question" tabindex="-1"></h2>
+<div class="choices" id="choices" role="group" aria-label="成語選項"></div>
+<p class="feedback" id="feedback" role="status" aria-atomic="true"></p>
+<button class="action" id="next" type="button" disabled>下一題</button>
+</section>
+<section class="panel" id="results" aria-labelledby="result-title" hidden>
+<h2 id="result-title" tabindex="-1">完成測驗！</h2>
+<p class="summary" id="summary"></p>
+<div class="actions"><button class="action" id="retry" type="button">再練一次</button><a id="review" href="./index.html">複習本課成語</a><a href="#lessons">返回選課</a></div>
+</section>
+</main>
+<script type="application/json" id="lesson-data">[{"number":7,"title":"美味的一堂課","review":"./idioms.html#lesson-7","questions":[["妄自菲薄","小安其實練得很熟，卻總覺得自己一定比不上別人，連報名都不敢。老師鼓勵他：「不要＿＿＿＿，先試試看！」","明明有能力，卻把自己看得太差，就是妄自菲薄。"],["沾沾自喜","小傑只投進一球，就得意地到處說自己是全隊最厲害的人。他的樣子可以用哪個成語形容？","只取得一點成績就十分得意，叫作沾沾自喜。"],["心心相印","看到新同學一個人坐在角落，小晴和小雨還沒開口，就不約而同地拿著點心走過去陪他。哪個成語最適合形容這對好友？","兩人不用先說明，就懂得彼此在想什麼，可以用心心相印來形容。"],["因材施教","教游泳時，教練讓怕水的孩子先練習在水裡吐泡泡，讓已經會換氣的孩子練習游得更遠。教練用了什麼方法？","按每個人的程度和需要，用不同方法教導，就是因材施教。"],["義不容辭","班長看到同學跌倒，立刻上前扶他，還陪他去健康中心。他說：「同學需要幫忙，我當然＿＿＿＿。」","認為這是應該做的事，不推辭，就叫義不容辭。"],["壽比南山","全家替曾祖母慶生。小恩想在卡片上祝曾祖母長命百歲，哪個成語最適合？","壽比南山是祝福長輩健康長壽的吉祥話。"]]},{"number":8,"title":"建築界的長頸鹿","review":"./idioms.html#lesson-8","questions":[["同舟共濟","班上的科展作品不小心損壞了，大家＿＿＿＿，終於在展覽前修好。","就像大家坐在同一條船上，遇到難關時一起合作、互相幫忙。"],["風雨無阻","即使外面刮風下雨，爺爺每天還是準時到社區圖書館當志工，真是＿＿＿＿。","不管颳風下雨，或遇到什麼困難，都照樣去做原本要做的事。"],["器宇軒昂","哥哥穿著整齊的制服上臺領獎，抬頭挺胸，顯得＿＿＿＿。","形容一個人精神很好，舉止大方，看起來很有氣勢。"],["震耳欲聾","鼓隊的表演＿＿＿＿，連遠處的觀眾都聽得很清楚。","聲音大得好像快把耳朵震壞了。"],["聚沙成塔","我們每天存下十元，＿＿＿＿，幾個月後就能買一套喜歡的書。","像把一粒粒沙堆成高塔一樣，把小小的東西或努力慢慢累積，就能變成很多。"],["吉人天相","聽說一向熱心助人的鄰居伯伯正在住院，奶奶說：「＿＿＿＿，希望他早日康復。」","相信善良的人會得到上天的幫助，常用來安慰別人、祝福別人度過難關。"]]},{"number":9,"title":"請到我的家鄉來","review":"./idioms.html#lesson-9","questions":[["借花獻佛","阿姨送來一籃橘子，媽媽＿＿＿＿，分了一些給隔壁的奶奶。","拿別人送的或提供的東西，轉送給另一個人，表達自己的心意。"],["否極泰來","爸爸失業好幾個月後，終於找到合適的工作，全家的生活總算＿＿＿＿。","不順利的日子到了盡頭，事情開始變好。"],["門可羅雀","這家小店搬到偏僻的巷子後，生意變差，常常＿＿＿＿。","門口冷清得可以張網捉鳥，形容來拜訪的人或顧客很少。原本多用來說失去權勢後少有人來往。"],["勢均力敵","這兩支籃球隊＿＿＿＿，比到最後一秒才分出勝負。","比賽或對抗的兩邊差不多厲害，一時看不出誰會贏。"],["防微杜漸","發現弟弟開始說小謊，媽媽立刻和他談一談，希望＿＿＿＿。","壞習慣或小問題剛出現時就趕快改正，別讓它慢慢變成大麻煩。"],["心血來潮","星期天下午，我＿＿＿＿，拿出色紙摺了一整桌的小動物。","突然很想做一件事，原本並沒有特別計畫。"]]},{"number":10,"title":"奇幻旋律","review":"./idioms.html#lesson-10","questions":[["咬牙切齒","聽到有人故意傷害流浪狗，哥哥氣得＿＿＿＿。","氣得把牙齒咬得緊緊的，形容非常生氣、痛恨。"],["拾人牙慧","討論讀書心得時，我們要說出自己的想法，別只是＿＿＿＿。","只是把別人說過的話或想法拿來說，沒有加入自己的思考。"],["掩耳盜鈴","把考卷藏起來，就以為爸媽不會知道成績，真是＿＿＿＿。","像偷鈴鐺時只摀住自己的耳朵，以為大家都聽不到一樣，明明藏不住，卻假裝沒人知道。"],["困獸猶鬥","故事中的敵軍雖然被包圍，仍然＿＿＿＿，不肯投降。","像被困住的野獸還會反抗一樣，形容已經沒有退路，仍然拚命抵抗。"],["欣欣向榮","春雨過後，校園裡的花草長出新芽，一片＿＿＿＿。","草木長得很有生氣，也可以形容一個地方或事業正在熱鬧、順利地發展。"],["哀鴻遍野","戰爭摧毀了許多村莊，人們被迫離開家園，真是＿＿＿＿。","因為戰爭或大災難，很多人失去家園，到處都是受苦、需要幫助的人。"]]},{"number":11,"title":"兔子先生等等我","review":"./idioms.html#lesson-11","questions":[["汗流浹背","打完一場籃球，我們個個＿＿＿＿，趕快到陰涼處休息。","流了很多汗，連背上的衣服都溼透了。"],["背水一戰","這是球隊晉級的最後機會，大家決定＿＿＿＿，全力爭勝。","已經沒有退路，只能下定決心，用盡全力爭取成功。"],["深思熟慮","經過＿＿＿＿，我決定把零用錢存下來，先不買新玩具。","做決定以前，先把各種情況和可能的結果仔細想清楚。"],["根深蒂固","爺爺早睡早起的習慣＿＿＿＿，就算放假也一樣。","像植物的根扎得很深一樣，形容想法或習慣已經固定，很難改變。"],["從容不迫","小美準備充分，上臺報告時＿＿＿＿，說得十分清楚。","遇到事情不慌張，保持冷靜，照著自己的步調把事情做好。"],["姍姍來遲","大家約好九點集合，小明卻到九點半才＿＿＿＿。","約好的時間過了很久才出現，讓別人等了好一陣子。"]]},{"number":12,"title":"老鞋匠和小精靈","review":"./idioms.html#lesson-12","questions":[["洗心革面","小強以前常偷拿同學的東西，後來＿＿＿＿，再也不偷拿，還主動歸還失物。","真心改掉以前不好的想法和行為，重新做個好人。不是洗臉或換衣服喔！"],["事半功倍","先把生字分組，再一起複習，記起來＿＿＿＿。","用了好方法，花比較少的時間和力氣，卻得到更好的成果。"],["旁敲側擊","為了準備驚喜禮物，我＿＿＿＿地問姐姐，最近最想看哪一本書。","不直接把想問或想說的話講出來，而是繞個彎、給點暗示，讓對方明白。"],["福至心靈","大家正為海報標題傷腦筋，小華忽然＿＿＿＿，想出一個又短又有趣的名字。","好運來的時候，腦筋忽然變得靈活，想出了好主意或解決辦法。"],["心滿意足","吃到外婆親手做的湯圓，我＿＿＿＿地笑了。","心裡覺得已經很好、很夠了，沒有什麼不滿意的。"],["循規蹈矩","參觀博物館時，我們＿＿＿＿，不奔跑，也不碰觸展品。","按照規定和規矩做事，不做違反規定的事；有時也用來說做法太固定，不敢嘗試。"]]}]</script>
+<script>
+(() => {
+  'use strict';
+  const el = id => document.getElementById(id);
+  const lessons = JSON.parse(el('lesson-data').textContent);
+  let lesson, bank, words;
+  function shuffled(values) {
+    const copy = [...values];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+  let order, index, correct, answered;
+  function display(focus) {
+    const [answer, question, explanation] = order[index];
+    answered = false;
+    el('count').textContent = '第 ' + (index + 1) + ' 題／共 ' + bank.length + ' 題';
+    el('score').textContent = '答對 ' + correct + ' 題';
+    el('progress').value = index;
+    el('question').textContent = question;
+    el('feedback').textContent = '';
+    el('next').disabled = true;
+    el('next').textContent = index + 1 === bank.length ? '看成績' : '下一題';
+    const choices = el('choices');
+    choices.replaceChildren();
+    const options = shuffled([answer, ...shuffled(words.filter(word => word !== answer)).slice(0, 3)]);
+    options.forEach((word, i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = 'ABCD'[i] + '．' + word;
+      button.addEventListener('click', () => {
+        if (answered) return;
+        answered = true;
+        const right = word === answer;
+        if (right) correct++;
+        [...choices.children].forEach((option, j) => {
+          option.disabled = true;
+          if (options[j] === answer) option.dataset.result = 'correct';
+          else if (j === i) option.dataset.result = 'incorrect';
+        });
+        el('progress').value = index + 1;
+        el('score').textContent = '答對 ' + correct + ' 題';
+        el('feedback').textContent = (right ? '答對了！' : '正確答案是「' + answer + '」。') + explanation;
+        el('next').disabled = false;
+        el('next').focus({preventScroll:true});
+      });
+      choices.append(button);
+    });
+    if (focus) el('question').focus();
+  }
+  function start(selected, focus) {
+    lesson = selected;
+    bank = lesson.questions;
+    words = bank.map(([word]) => word);
+    el('menu').hidden = true;
+    el('lesson-info').textContent = '第 ' + lesson.number + ' 課｜' + lesson.title;
+    el('review').href = lesson.review;
+    order = shuffled(bank);
+    index = correct = 0;
+    el('quiz').hidden = false;
+    el('results').hidden = true;
+    display(focus);
+  }
+  el('next').addEventListener('click', () => {
+    if (!lesson || !answered) return;
+    index++;
+    if (index < bank.length) {
+      display(true);
+    } else {
+      el('quiz').hidden = true;
+      el('results').hidden = false;
+      el('summary').textContent = '第 ' + lesson.number + ' 課答對 ' + correct + '／' + bank.length + ' 題。' +
+        (correct === bank.length ? '六個成語都答對了！' : '可以先複習成語，再練一次。');
+      el('result-title').focus();
+    }
+  });
+  el('retry').addEventListener('click', () => { if (lesson) start(lesson, true); });
+  function route(focus) {
+    const match = /^#lesson-([0-9]+)$/.exec(location.hash);
+    const selected = match && lessons.find(item => item.number === Number(match[1]));
+    if (selected) {
+      start(selected, focus);
+    } else {
+      lesson = null;
+      el('menu').hidden = false;
+      el('quiz').hidden = true;
+      el('results').hidden = true;
+      if (focus) el('menu-title').focus();
+    }
+  }
+  window.addEventListener('hashchange', () => route(true));
+  route(false);
+})();
+</script>
+</body>
+</html>
