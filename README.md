@@ -70,7 +70,7 @@
 - [四上成語測驗](https://komugichiu.github.io/study/idioms-quiz-grade4a.html)：第 7～12 課。
 - [四下成語測驗](https://komugichiu.github.io/study/idioms-quiz-grade4b.html)：第 1～12 課。
 
-每課 6 題，選項限同一課；作答後有解析、成績與重練。可分享選課網址，例如 `idioms-quiz-grade4a.html#lesson-7`。舊的四上第 7 課測驗網址仍可使用。閱讀資料變更後，執行 `node scripts/build_idiom_quizzes.js` 重新產生兩個可離線作答的網頁。
+每課 12 題（每個成語各 2 題），選項限同一課；作答後有解析、成績與重練。可分享選課網址，例如 `idioms-quiz-grade4a.html#lesson-7`。舊的四上第 7 課測驗網址仍可使用。閱讀資料變更後，執行 `node scripts/build_idiom_quizzes.js` 重新產生兩個可離線作答的網頁。
 
 ## 國語句型小書房
 
