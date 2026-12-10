@@ -2,7 +2,7 @@
 
 學習首頁：**<https://komugichiu.github.io/study/>**
 
-首頁分為 **國語** 與 **數學** 兩區。國語提供成語與句型學習；數學提供四則運算練習。所有主題頁均可返回首頁。
+首頁分為 **國語** 與 **數學** 兩區。國語提供四上、四下成語與四上句型學習；數學提供四則運算、三角形與分數練習。所有主題頁均可返回首頁。
 
 ## 國小四年級四則運算
 
@@ -27,7 +27,12 @@
 
 - `index.html`：學習首頁，國語與數學分區陳列。
 - `arithmetic.html`：四則運算練習，包含所有題目、樣式與互動程式。
-- `idioms.html`：成語小書房，包含全部成語、釋義與例句。
+- `idioms.html`：四上第 7～12 課成語。
+- `idioms-grade4b-1-6.html`：四下第 1～6 課成語。
+- `idioms-grade4b-7-12.html`：四下第 7～12 課成語。
+- `triangles.html`：三角形學習。
+- `triangles-exercises.html`：18 道三角形延伸題。
+- `fractions.html`：分數學習。
 - `sentence-patterns.html`：句型小書房，包含句型說明、例句與修句練習。
 
 已啟用 GitHub Pages，發布來源為 `main` 分支的 `/ (root)`。更新並推送至 `main` 後，GitHub 會自動重新發布網站。
@@ -50,7 +55,14 @@
 
 **來源限制：** 教材對應釋義取自頁尾所列的公開教學整理，尚未逐字核對康軒原版，不能視為康軒官方核定原文。各課來源連結與課名版本說明均保留在網頁內；白話說明及例句為另行撰寫。整理日期：2026-12-09。
 
-成語資料位於 `data/idioms.json`。更新後執行 `python3 scripts/build_idioms.py`，即可重新產生包含全部內容的單一 HTML 檔。
+### 康軒國語四下
+
+- [第 1～6 課](https://komugichiu.github.io/study/idioms-grade4b-1-6.html)
+- [第 7～12 課](https://komugichiu.github.io/study/idioms-grade4b-7-12.html)
+
+採臺北市清江國小 114 學年度課程計畫所列課序。各課從頁尾列出的公開成語練習選錄六個成語，共 72 個成語。每個成語有本站撰寫的釋義、國小程度白話解釋與兩個生活例句。兩頁都支援課次切換、搜尋、隱藏例句與列印。
+
+四上及四下的資料分別位於 `data/idioms.json` 與 `data/idioms-grade4b.json`。更新後執行 `python3 scripts/build_idioms.py`，即可重新產生三份可離線閱讀的 HTML。
 
 
 ## 國語句型小書房

@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#51439a">
+  <meta name="description" content="國小四年級數學：正三角形與等腰直角三角形。邊決定角、交集分類、切一切拼一拼、對摺剪紙實驗室。南一數學四上第五單元。">
+  <title>三角形小書房｜正三角形與等腰直角三角形</title>
+  <style>
+    :root { color-scheme: light; --ink: #28243c; --muted: #625f74; --purple: #51439a; --green: #17624f; --orange: #b45309; --border: #dfdce9; --tint: #efecfb; --green-tint: #e7f2ed; --amber-tint: #fef3c7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: #f7f7fc; color: var(--ink); font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 18px; line-height: 1.8; }
+    .wrap { width: min(1040px, calc(100% - 48px)); margin-inline: auto; }
+    .topbar { background: #fff; border-bottom: 1px solid var(--border); }
+    .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 800; }
+    .brand-icon { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 12px; background: var(--purple); color: #fff; font-size: 25px; }
+    .back { color: var(--purple); font-size: 16px; font-weight: 700; text-decoration: none; }
+    .hero { padding-block: 48px 24px; }
+    .eyebrow { color: var(--purple); font-size: 15px; font-weight: 750; letter-spacing: .08em; margin: 0 0 12px; }
+    h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.5; margin: 0 0 16px; }
+    h1 span { color: var(--purple); }
+    .intro { margin: 0; color: var(--muted); max-width: 720px; }
+    .key { display: inline-block; margin-top: 18px; padding: 12px 18px; border-radius: 12px; background: var(--amber-tint); color: #92400e; font-weight: 750; }
+    section.card { background: #fff; border: 1px solid var(--border); border-radius: 22px; padding: 32px; margin-top: 24px; box-shadow: 0 4px 16px #28243c04; }
+    h2 { font-size: 28px; line-height: 1.6; margin: 0 0 8px; }
+    h3 { font-size: 22px; margin: 24px 0 8px; }
+    p { margin: 0 0 12px; }
+    .muted { color: var(--muted); }
+    .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 18px; }
+    .mini { border: 1px solid var(--border); border-radius: 16px; padding: 22px; background: #fff; }
+    .mini.purple { background: var(--tint); border-color: #d9d2f2; }
+    .mini.green { background: var(--green-tint); border-color: #cbe3d6; }
+    .mini h3 { margin-top: 0; }
+    .mini svg { display: block; margin: 8px auto; max-width: 100%; height: auto; }
+    .fact { display: flex; gap: 8px; flex-wrap: wrap; padding: 0; margin: 12px 0 0; list-style: none; }
+    .fact li { padding: 4px 11px; background: #fff; border: 1px solid var(--border); border-radius: 7px; font-size: 15px; }
+    .venn { max-width: 640px; margin: 16px auto 0; }
+    .venn svg { width: 100%; height: auto; }
+    .steps { counter-reset: s; padding: 0; margin: 16px 0 0; list-style: none; display: grid; gap: 12px; }
+    .steps li { display: flex; gap: 14px; padding: 16px 18px; border: 1px solid var(--border); border-radius: 14px; background: #fbfbfe; }
+    .steps li::before { counter-increment: s; content: counter(s); flex-shrink: 0; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--purple); color: #fff; font-weight: 800; }
+    .warn { padding: 18px 20px; border-radius: 14px; background: #fef2f2; border: 1px solid #fecaca; margin-top: 16px; }
+    .warn strong { color: #991b1b; }
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 17px; }
+    th, td { padding: 10px 12px; border: 1px solid var(--border); text-align: left; }
+    th { background: var(--tint); }
+    tr.hl td { background: var(--amber-tint); font-weight: 700; }
+    .lab { margin-top: 20px; padding: 22px; border-radius: 16px; background: #fbfbfe; border: 1px solid var(--border); }
+    .lab-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 12px 0; }
+    .lab-controls input[type="range"] { flex: 1; min-width: 220px; accent-color: var(--purple); }
+    .lab-controls output { font-size: 22px; font-weight: 800; color: var(--purple); min-width: 72px; text-align: center; }
+    .preset { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
+    .preset button, .quiz button { cursor: pointer; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--purple); background: #fff; color: var(--purple); font-size: 16px; font-weight: 700; font-family: inherit; }
+    .preset button:hover, .quiz button:hover { background: var(--tint); }
+    .lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .lab-box { border: 1px solid var(--border); border-radius: 14px; background: #fff; padding: 14px; text-align: center; }
+    .lab-box svg { width: 100%; height: auto; }
+    .lab-result { margin-top: 14px; padding: 16px 18px; border-radius: 12px; background: var(--green-tint); font-size: 19px; font-weight: 750; }
+    .lab-result small { display: block; font-weight: 400; color: var(--muted); font-size: 16px; margin-top: 4px; }
+    .quiz { display: grid; gap: 12px; margin-top: 16px; }
+    .quiz-item { border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .quiz-item p { margin: 0 0 10px; font-weight: 700; }
+    .answer { display: none; margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--green-tint); }
+    .answer.open { display: block; }
+    .life { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+    .life div { padding: 18px; border: 1px solid var(--border); border-radius: 14px; background: #fbfbfe; }
+    footer { padding-block: 34px; color: var(--muted); font-size: 14px; text-align: center; }
+    footer a { color: var(--purple); }
+    a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #b57b0a; outline-offset: 4px; }
+    @media (max-width: 660px) {
+      .wrap { width: calc(100% - 32px); }
+      section.card { padding: 24px 20px; }
+      .grid2, .lab-grid, .life { grid-template-columns: 1fr; }
+      h2 { font-size: 25px; }
+      body { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="wrap"><div class="brand"><span class="brand-icon" aria-hidden="true">△</span>三角形小書房</div><a class="back" href="./index.html">← 回學習小書房</a></div></header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">南一數學 四上 · 第五單元 三角形</p>
+      <h1 id="page-title">正三角形<br><span>與等腰直角三角形</span></h1>
+      <p class="intro">這兩個三角形最容易搞混，因為它們都有「邊一樣長」和「角一樣大」的線索。先把定義想清楚，再用切一切、拼一拼、對摺剪紙來變化，就不會只看一半條件了。</p>
+      <p class="key">核心觀念：邊決定角，分類看記號，不要用眼睛估。</p>
+    </section>
+
+    <section class="card" aria-labelledby="two">
+      <h2 id="two">1. 先把兩個三角形講清楚</h2>
+      <div class="grid2">
+        <div class="mini purple">
+          <h3>正三角形</h3>
+          <svg viewBox="0 0 200 180" role="img" aria-label="正三角形，三個角都是 60 度">
+            <polygon points="100,18 18,158 182,158" fill="#efecfb" stroke="#51439a" stroke-width="3"/>
+            <text x="100" y="52" text-anchor="middle" font-size="15" fill="#51439a">60°</text>
+            <text x="48" y="148" text-anchor="middle" font-size="15" fill="#51439a">60°</text>
+            <text x="152" y="148" text-anchor="middle" font-size="15" fill="#51439a">60°</text>
+            <text x="100" y="176" text-anchor="middle" font-size="14" fill="#625f74">三邊一樣長</text>
+          </svg>
+          <p>三條邊都相等，所以三個角也都相等。</p>
+          <p><strong>180° ÷ 3 = 每個角都是 60°</strong>，沒有直角，也沒有鈍角。</p>
+          <ul class="fact"><li>三邊等長</li><li>三角 60°</li><li>銳角三角形</li></ul>
+        </div>
+        <div class="mini green">
+          <h3>等腰直角三角形</h3>
+          <svg viewBox="0 0 200 180" role="img" aria-label="等腰直角三角形，一個直角 90 度，兩個底角 45 度">
+            <polygon points="35,25 35,155 165,155" fill="#e7f2ed" stroke="#17624f" stroke-width="3"/>
+            <path d="M35 135 h20 v20" fill="none" stroke="#17624f" stroke-width="2"/>
+            <text x="52" y="118" font-size="15" fill="#17624f">90°</text>
+            <text x="52" y="52" font-size="15" fill="#17624f">45°</text>
+            <text x="138" y="148" font-size="15" fill="#17624f">45°</text>
+            <text x="100" y="176" text-anchor="middle" font-size="14" fill="#625f74">兩腰一樣長，斜邊最長</text>
+          </svg>
+          <p>兩條腰相等，一個角是直角。</p>
+          <p>另外兩個角相等：<strong>(180° − 90°) ÷ 2 = 每個 45°</strong>。</p>
+          <ul class="fact"><li>兩腰等長</li><li>90°、45°、45°</li><li>斜邊最長</li></ul>
+        </div>
+      </div>
+      <div class="warn"><strong>最容易錯：</strong>只看一半條件。看到直角就以為是等腰直角，看到兩邊相等就以為是等腰直角。直角三角形不一定是等腰的，等腰三角形也不一定有直角。</div>
+    </section>
+
+    <section class="card" aria-labelledby="venn">
+      <h2 id="venn">2. 用「交集」講分類</h2>
+      <p>一個三角形可以同時有兩個身分。畫兩個圈，重疊的地方就是同時符合兩個條件的三角形。</p>
+      <div class="venn">
+        <svg viewBox="0 0 640 260" role="img" aria-label="交集圖：左圈等腰三角形，右圈直角三角形，重疊處是等腰直角三角形；正三角形在等腰三角形圈內">
+          <circle cx="230" cy="130" r="105" fill="#efecfb" fill-opacity="0.85" stroke="#51439a" stroke-width="3"/>
+          <circle cx="410" cy="130" r="105" fill="#e7f2ed" fill-opacity="0.85" stroke="#17624f" stroke-width="3"/>
+          <text x="165" y="105" text-anchor="middle" font-size="19" font-weight="700" fill="#51439a">等腰三角形</text>
+          <text x="165" y="150" text-anchor="middle" font-size="16" fill="#28243c">正三角形</text>
+          <text x="165" y="175" text-anchor="middle" font-size="15" fill="#625f74">也在這裡</text>
+          <text x="320" y="105" text-anchor="middle" font-size="19" font-weight="700" fill="#17624f">等腰直角</text>
+          <text x="320" y="130" text-anchor="middle" font-size="19" font-weight="700" fill="#17624f">三角形</text>
+          <text x="320" y="158" text-anchor="middle" font-size="15" fill="#625f74">等腰＋直角</text>
+          <text x="478" y="105" text-anchor="middle" font-size="19" font-weight="700" fill="#17624f">直角三角形</text>
+          <text x="478" y="150" text-anchor="middle" font-size="15" fill="#625f74">不一定等腰</text>
+        </svg>
+      </div>
+      <ul>
+        <li><strong>正三角形也是特殊的等腰三角形</strong>，因為它滿足「有兩邊相等」，而且是三邊都相等。</li>
+        <li><strong>等腰直角三角形要同時滿足兩個條件：等腰＋直角</strong>，缺一個都不行。</li>
+      </ul>
+      <h3>考試檢查法：先找兩個記號</h3>
+      <ol class="steps">
+        <li><span><strong>先找直角記號</strong>：有沒有小正方形記號？沒有，就不是直角三角形。</span></li>
+        <li><span><strong>再找等長記號</strong>：有沒有兩條邊畫了相同的短線？兩條都對，才是等腰。</span></li>
+        <li><span><strong>兩個都有</strong>，才是等腰直角三角形。</span></li>
+      </ol>
+    </section>
+
+    <section class="card" aria-labelledby="cut">
+      <h2 id="cut">3. 變化應用：切一切、拼一拼</h2>
+
+      <h3>從正方形出發</h3>
+      <div class="grid2">
+        <div class="mini">
+          <svg viewBox="0 0 200 180" role="img" aria-label="正方形沿對角線切成兩個等腰直角三角形">
+            <rect x="35" y="15" width="130" height="130" fill="#e7f2ed" stroke="#17624f" stroke-width="3"/>
+            <line x1="35" y1="15" x2="165" y2="145" stroke="#b45309" stroke-width="3"/>
+            <text x="72" y="72" font-size="14" fill="#17624f">45°</text>
+            <text x="128" y="122" font-size="14" fill="#17624f">45°</text>
+          </svg>
+          <p><strong>正方形沿對角線切開，得到 2 個等腰直角三角形。</strong></p>
+          <p>2 個拼回去，就是一個正方形；4 個可以拼成一個大正方形。</p>
+        </div>
+        <div class="mini">
+          <p><strong>關鍵對比：長方形沿對角線切</strong>，得到的是直角三角形，但不是等腰的。只有正方形切出來才是等腰直角三角形。</p>
+          <p>摺紙最直觀：正方形紙沿對角線對摺，打開就是兩條腰和斜邊；把兩條腰疊起來，就能看到兩個底角完全重合。</p>
+        </div>
+      </div>
+
+      <h3>從正三角形出發</h3>
+      <p>正三角形沿高切開，得到 2 個 <strong>30°、60°、90°</strong> 的直角三角形，這就是三角板裡的另一塊。反過來，2 個這樣的直角三角形可以拼回一個正三角形。</p>
+      <div class="mini purple" style="max-width:420px">
+        <svg viewBox="0 0 220 185" role="img" aria-label="正三角形沿高切開，得到兩個 30 度、60 度、90 度的直角三角形">
+          <polygon points="110,15 20,160 110,160" fill="#efecfb" stroke="#51439a" stroke-width="3"/>
+          <polygon points="110,15 200,160 110,160" fill="#d9d2f2" stroke="#51439a" stroke-width="3"/>
+          <line x1="110" y1="15" x2="110" y2="160" stroke="#b45309" stroke-width="3" stroke-dasharray="6 5"/>
+          <path d="M96 160 V146 H110" fill="none" stroke="#51439a" stroke-width="2"/>
+          <text x="94" y="56" text-anchor="middle" font-size="15" fill="#51439a">30°</text>
+          <text x="126" y="56" text-anchor="middle" font-size="15" fill="#51439a">30°</text>
+          <text x="50" y="150" text-anchor="middle" font-size="15" fill="#51439a">60°</text>
+          <text x="170" y="150" text-anchor="middle" font-size="15" fill="#51439a">60°</text>
+          <text x="124" y="152" font-size="14" fill="#51439a">90°</text>
+          <text x="118" y="92" font-size="14" fill="#b45309">高</text>
+        </svg>
+        <p style="text-align:center" class="muted">沿高切開 → 2 個 30°、60°、90° 的直角三角形</p>
+      </div>
+      <div class="mini purple" style="max-width:420px">
+        <svg viewBox="0 0 200 170" role="img" aria-label="六個正三角形拼成正六邊形">
+          <polygon points="100,10 178,55 178,125 100,170 22,125 22,55" fill="#efecfb" stroke="#51439a" stroke-width="3"/>
+          <g stroke="#51439a" stroke-width="2"><line x1="100" y1="90" x2="100" y2="10"/><line x1="100" y1="90" x2="178" y2="55"/><line x1="100" y1="90" x2="178" y2="125"/><line x1="100" y1="90" x2="100" y2="170"/><line x1="100" y1="90" x2="22" y2="125"/><line x1="100" y1="90" x2="22" y2="55"/></g>
+          <text x="100" y="95" text-anchor="middle" font-size="14" fill="#51439a">60°</text>
+        </svg>
+        <p style="text-align:center" class="muted">6 個拼成正六邊形</p>
+      </div>
+      <p><strong>6 個正三角形拼成正六邊形</strong>，因為 60° × 6 = 360°，剛好拼滿一圈。</p>
+
+      <h3>生活中找一找</h3>
+      <div class="life">
+        <div><strong>三角板</strong><br>45°、45°、90° 的那塊就是等腰直角三角形；另一塊是 30°、60°、90°。</div>
+        <div><strong>七巧板</strong><br>最大的兩個三角形也是等腰直角三角形。</div>
+        <div><strong>正方形地磚</strong><br>沿對角線切開，就是兩個一模一樣的等腰直角三角形。</div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="fold">
+      <h2 id="fold">4. 對摺剪紙實驗室：剪法不同，三角形就不同</h2>
+      <p>把紙對摺後剪一刀，展開後會是哪一種三角形？先想一想，再拉拉看下面的滑桿。</p>
+      <p><strong>為什麼一定是等腰三角形？</strong>摺線是對稱軸，摺線兩側互為鏡射，剪口展開後會形成兩條等長的邊。</p>
+      <div class="lab">
+        <label for="theta"><strong>剪口和摺線的夾角 θ</strong></label>
+        <div class="lab-controls">
+          <input type="range" id="theta" min="10" max="75" step="1" value="45" aria-describedby="theta-out">
+          <output id="theta-out" for="theta">θ = 45°</output>
+        </div>
+        <div class="preset" role="group" aria-label="常用剪法">
+          <button type="button" data-theta="20">θ = 20° 試試</button>
+          <button type="button" data-theta="30">θ = 30° 試試</button>
+          <button type="button" data-theta="45">θ = 45° 試試</button>
+          <button type="button" data-theta="60">θ = 60° 試試</button>
+        </div>
+        <div class="lab-grid">
+          <div class="lab-box">
+            <p class="muted">摺好的紙（剪一刀）</p>
+            <svg viewBox="0 0 220 220" role="img" aria-label="摺好的紙">
+              <polygon id="folded" points="40,20 40,190 210,190" fill="#efecfb" stroke="#51439a" stroke-width="3"/>
+              <line x1="40" y1="20" x2="40" y2="190" stroke="#b45309" stroke-width="3"/>
+              <text x="52" y="48" font-size="14" fill="#b45309">摺線</text>
+              <text id="theta-label" x="72" y="72" font-size="15" fill="#51439a">θ = 45°</text>
+            </svg>
+            <p class="muted">沿摺線剪下，剪口就是斜邊</p>
+          </div>
+          <div class="lab-box">
+            <p class="muted">展開後</p>
+            <svg viewBox="0 0 400 220" role="img" aria-label="展開後的等腰三角形">
+              <polygon id="unfolded" points="200,20 80,190 320,190" fill="#e7f2ed" stroke="#17624f" stroke-width="3"/>
+              <text id="apex-label" x="200" y="58" text-anchor="middle" font-size="15" fill="#17624f">頂角 90°</text>
+              <text id="base-label" x="200" y="212" text-anchor="middle" font-size="14" fill="#625f74">底角各 45°</text>
+            </svg>
+            <p class="muted">摺線變成對稱軸，通過頂點和底邊中點</p>
+          </div>
+        </div>
+        <div class="lab-result" id="lab-result" role="status">等腰直角三角形<small>頂角 = 2 × θ = 90°，底角 = (180° − 90°) ÷ 2 = 45°</small></div>
+        <table>
+          <thead><tr><th>剪的時候 θ</th><th>展開後頂角 2θ</th><th>得到的三角形</th></tr></thead>
+          <tbody>
+            <tr><td>θ 小於 45°</td><td>小於 90°</td><td>等腰銳角三角形</td></tr>
+            <tr class="hl"><td>θ = 30°</td><td>60°</td><td>正三角形，也是等腰銳角三角形</td></tr>
+            <tr class="hl"><td>θ = 45°</td><td>90°</td><td>等腰直角三角形</td></tr>
+            <tr><td>θ 大於 45°</td><td>大於 90°</td><td>等腰鈍角三角形</td></tr>
+          </tbody>
+        </table>
+        <p class="muted" style="margin-top:14px">口訣：<strong>摺角加倍看頂角，底角永遠是銳角。</strong>不要把摺好時看到的半個頂角，直接當成展開後的完整頂角；也不要以為正方形色紙有直角，剪下的三角形就一定有直角。</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="quiz">
+      <h2 id="quiz">5. 小測驗：想一想再看答案</h2>
+      <div class="quiz">
+        <div class="quiz-item"><p>1. 三個角都是 60°，是什麼三角形？</p><button type="button" aria-expanded="false">看答案</button><div class="answer">正三角形。它也是銳角三角形，也是等腰三角形。</div></div>
+        <div class="quiz-item"><p>2. 有一個直角，兩條邊一樣長，是什麼三角形？</p><button type="button" aria-expanded="false">看答案</button><div class="answer">等腰直角三角形。角是 90°、45°、45°，斜邊最長。</div></div>
+        <div class="quiz-item"><p>3. 有一個角是 100°，又有兩邊一樣長，是什麼三角形？</p><button type="button" aria-expanded="false">看答案</button><div class="answer">等腰鈍角三角形。看最大的角：100° 是鈍角。</div></div>
+        <div class="quiz-item"><p>4. 正方形沿對角線切開，會得到幾個什麼三角形？</p><button type="button" aria-expanded="false">看答案</button><div class="answer">2 個等腰直角三角形，兩個完全一樣，可以拼回正方形。</div></div>
+        <div class="quiz-item"><p>5. 正三角形沿高切開，會得到幾個什麼三角形？</p><button type="button" aria-expanded="false">看答案</button><div class="answer">2 個 30°、60°、90° 的直角三角形。反過來，2 個可以拼回一個正三角形。</div></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="more">
+      <h2 id="more">6. 延伸題目：再多練 18 題</h2>
+      <p>角度計算、邊長與周長、切一切拼一拼、對摺剪紙、三角板組合、判斷陷阱題，全部都在新的一頁，點開答案才會看到解說。</p>
+      <p><a href="./triangles-exercises.html" style="display:inline-flex; padding:10px 22px; border-radius:11px; background:#51439a; color:#fff; font-size:17px; font-weight:700; text-decoration:none;">去做延伸題目</a></p>
+    </section>
+  </main>
+  <footer class="wrap">三角形小書房 · 南一數學四上第五單元 · <a href="./index.html">回學習小書房首頁</a></footer>
+  <script>
+    (function () {
+      var slider = document.getElementById('theta');
+      var out = document.getElementById('theta-out');
+      var thetaLabel = document.getElementById('theta-label');
+      var folded = document.getElementById('folded');
+      var unfolded = document.getElementById('unfolded');
+      var apexLabel = document.getElementById('apex-label');
+      var baseLabel = document.getElementById('base-label');
+      var result = document.getElementById('lab-result');
+      function update() {
+        var t = Number(slider.value);
+        var apex = 2 * t;
+        var base = (180 - apex) / 2;
+        var rad = t * Math.PI / 180;
+        var side = 170;
+        var dx = side * Math.sin(rad);
+        var dy = side * Math.cos(rad);
+        var apexY = 20;
+        var baseY = apexY + dy;
+        folded.setAttribute('points', '40,20 40,' + baseY.toFixed(1) + ' ' + (40 + dx).toFixed(1) + ',' + baseY.toFixed(1));
+        unfolded.setAttribute('points', '200,20 ' + (200 - dx).toFixed(1) + ',' + baseY.toFixed(1) + ' ' + (200 + dx).toFixed(1) + ',' + baseY.toFixed(1));
+        out.textContent = 'θ = ' + t + '°';
+        thetaLabel.textContent = 'θ = ' + t + '°';
+        apexLabel.textContent = '頂角 ' + apex + '°';
+        baseLabel.textContent = '底角各 ' + base + '°';
+        var name, note;
+        if (apex === 60) { name = '正三角形'; note = '頂角 = 2 × θ = 60°，底角也都是 60°，三邊等長。它也是等腰銳角三角形。'; }
+        else if (apex === 90) { name = '等腰直角三角形'; note = '頂角 = 2 × θ = 90°，底角 = (180° − 90°) ÷ 2 = 45°'; }
+        else if (apex < 90) { name = '等腰銳角三角形'; note = '頂角 = 2 × θ = ' + apex + '°，底角各 ' + base + '°'; }
+        else { name = '等腰鈍角三角形'; note = '頂角 = 2 × θ = ' + apex + '°，底角各 ' + base + '°'; }
+        result.innerHTML = name + '<small>' + note + '</small>';
+      }
+      slider.addEventListener('input', update);
+      document.querySelectorAll('.preset button').forEach(function (b) {
+        b.addEventListener('click', function () { slider.value = b.getAttribute('data-theta'); update(); });
+      });
+      document.querySelectorAll('.quiz button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var a = b.nextElementSibling;
+          var open = a.classList.toggle('open');
+          b.setAttribute('aria-expanded', open ? 'true' : 'false');
+          b.textContent = open ? '收起答案' : '看答案';
+        });
+      });
+      update();
+    })();
+  </script>
+</body>
+</html>

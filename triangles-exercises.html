@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#51439a">
+  <meta name="description" content="國小四年級數學：三角形延伸題目 18 題。角度計算、邊長與周長、切一切拼一拼、對摺剪紙、三角板組合、判斷陷阱題。南一數學四上第五單元。">
+  <title>三角形延伸題目｜三角形小書房</title>
+  <style>
+    :root { color-scheme: light; --ink: #28243c; --muted: #625f74; --purple: #51439a; --green: #17624f; --border: #dfdce9; --tint: #efecfb; --green-tint: #e7f2ed; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: #f7f7fc; color: var(--ink); font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 18px; line-height: 1.8; }
+    .wrap { width: min(1040px, calc(100% - 48px)); margin-inline: auto; }
+    .topbar { background: #fff; border-bottom: 1px solid var(--border); }
+    .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 800; }
+    .brand-icon { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 12px; background: var(--purple); color: #fff; font-size: 25px; }
+    .back { color: var(--purple); font-size: 16px; font-weight: 700; text-decoration: none; }
+    .hero { padding-block: 48px 24px; }
+    .eyebrow { color: var(--purple); font-size: 15px; font-weight: 750; letter-spacing: .08em; margin: 0 0 12px; }
+    h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.5; margin: 0 0 16px; }
+    h1 span { color: var(--purple); }
+    .intro { margin: 0; color: var(--muted); max-width: 720px; }
+    section.card { background: #fff; border: 1px solid var(--border); border-radius: 22px; padding: 32px; margin-top: 24px; box-shadow: 0 4px 16px #28243c04; }
+    h2 { font-size: 28px; line-height: 1.6; margin: 0 0 8px; }
+    p { margin: 0 0 12px; }
+    .muted { color: var(--muted); }
+    .quiz { display: grid; gap: 12px; margin-top: 16px; }
+    .quiz-item { border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .quiz-item p { margin: 0 0 10px; font-weight: 700; }
+    .quiz-item button { cursor: pointer; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--purple); background: #fff; color: var(--purple); font-size: 16px; font-weight: 700; font-family: inherit; }
+    .quiz-item button:hover { background: var(--tint); }
+    .answer { display: none; margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--green-tint); }
+    .answer.open { display: block; }
+    .cta { display: inline-flex; padding: 10px 22px; border-radius: 11px; background: var(--purple); color: #fff; font-size: 17px; font-weight: 700; text-decoration: none; }
+    footer { padding-block: 34px; color: var(--muted); font-size: 14px; text-align: center; }
+    footer a { color: var(--purple); }
+    a:focus-visible, button:focus-visible { outline: 3px solid #b57b0a; outline-offset: 4px; }
+    @media (max-width: 660px) {
+      .wrap { width: calc(100% - 32px); }
+      section.card { padding: 24px 20px; }
+      h2 { font-size: 25px; }
+      body { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="wrap"><div class="brand"><span class="brand-icon" aria-hidden="true">△</span>三角形小書房</div><a class="back" href="./triangles.html">← 回三角形小書房</a></div></header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">南一數學 四上 · 第五單元 三角形 · 延伸題目</p>
+      <h1 id="page-title">三角形<br><span>延伸題目 18 題</span></h1>
+      <p class="intro">全部都只用四年級學過的觀念：邊決定角、三角形內角和是 180°、切一切拼一拼、對摺剪紙。先自己想一想，再點開答案看解說。</p>
+    </section>
+
+    <section class="card" aria-labelledby="angles">
+      <h2 id="angles">一、角度計算：從一個角推出其他角</h2>
+      <div class="quiz">
+        <div class="quiz-item"><p>1. 等腰三角形頂角是 100°，底角是幾度？</p><button type="button" aria-expanded="false">看答案</button><div class="answer">40°。算法：(180° − 100°) ÷ 2 = 40°。底角一定是銳角。</div></div>
+        <div class="quiz-item"><p>2. 等腰三角形一個底角是 70°，頂角是幾度？</p><button type="button" aria-expanded="false">看答案</button><div class="answer">40°。算法：180° − 70° − 70° = 40°。不要把 70° 當成頂角。</div></div>
+        <div class="quiz-item"><p>3. 一個三角形有兩個角相等，一個角是 90°，另外兩個角是幾度？是什麼三角形？</p><button type="button" aria-expanded="false">看答案</button><div class="answer">各 45°，是等腰直角三角形。算法：(180° − 90°) ÷ 2 = 45°。</div></div>
+        <div class="quiz-item"><p>4. 一個三角形三個角是 50°、60°、70°，是等腰三角形嗎？</p><button type="button" aria-expanded="false">看答案</button><div class="answer">不是。三個角都不一樣大，所以三邊也不一樣長。</div></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="sides">
+      <h2 id="sides">二、邊長與周長：等長的邊很好算</h2>
+      <div class="quiz">
+        <div class="quiz-item"><p>5. 正三角形周長是 27 公分，一邊是幾公分？</p><button type="button" aria-expanded="false">看答案</button><div class="answer">9 公分。算法：27 ÷ 3 = 9。</div></div>
+        <div class="quiz-item"><p>6. 等腰三角形兩腰都是 12 公分，底邊是 10 公分，周長是幾公分？</p><button type="button" aria-expanded="false">看答案</button><div class="answer">34 公分。算法：12 + 12 + 10 = 34。</div></div>
+        <div class="quiz-item"><p>7. 等腰三角形周長是 30 公分，底邊是 6 公分，一腰是幾公分？</p><button type="button" aria-expanded="false">看答案</button><div class="answer">12 公分。算法：(30 − 6) ÷ 2 = 12。</div></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="cut">
+      <h2 id="cut">三、切一切、拼一拼：變化題</h2>
+      <div class="quiz">
+        <div class="quiz-item"><p>8. 2 個等腰直角三角形可以拼成什麼？</p><button type="button" aria-expanded="false">看答案</button><div class="answer">可以拼成正方形，也可以拼成一個大的等腰直角三角形。斜邊對斜邊是正方形，腰對腰是大三角形。</div></div>
+        <div class="quiz-item"><p>9. 4 個等腰直角三角形可以拼成一個大正方形嗎？要怎麼拼？</p><button type="button" aria-expanded="false">看答案</button><div class="answer">可以，直角都朝中心拼，4 個直角剛好拼滿 360°。</div></div>
+        <div class="quiz-item"><p>10. 6 個正三角形拼成正六邊形，中間一圈是幾度？</p><button type="button" aria-expanded="false">看答案</button><div class="answer">360°。算法：60° × 6 = 360°，剛好拼滿一圈。</div></div>
+        <div class="quiz-item"><p>11. 2 個 30°、60°、90° 的直角三角形拼回正三角形，是哪兩條邊要對在一起？</p><button type="button" aria-expanded="false">看答案</button><div class="answer">較長的那條直角邊對在一起，就是原來正三角形的高那條線。兩個直角三角形是沿著高切開的，所以要沿著高拼回去。</div></div>
+        <div class="quiz-item"><p>12. 正方形沿對角線切開是等腰直角三角形，長方形沿對角線切開呢？</p><button type="button" aria-expanded="false">看答案</button><div class="answer">是直角三角形，但不是等腰的，因為長和寬不一樣長。</div></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="fold">
+      <h2 id="fold">四、對摺剪紙：換個角度剪</h2>
+      <p class="muted">記住：剪口和摺線的夾角是 θ，展開後頂角就是 2θ。</p>
+      <div class="quiz">
+        <div class="quiz-item"><p>13. 對摺剪紙時，剪口和摺線的夾角 θ = 15°，展開後頂角是幾度？是什麼三角形？</p><button type="button" aria-expanded="false">看答案</button><div class="answer">頂角 30°，底角各 75°，是等腰銳角三角形。算法：頂角 = 2 × 15° = 30°，底角 = (180° − 30°) ÷ 2 = 75°。</div></div>
+        <div class="quiz-item"><p>14. θ = 60° 時，展開後是什麼三角形？</p><button type="button" aria-expanded="false">看答案</button><div class="answer">等腰鈍角三角形。頂角 = 2 × 60° = 120°，底角各 30°。</div></div>
+        <div class="quiz-item"><p>15. 想要剪出正三角形，θ 要剪幾度？</p><button type="button" aria-expanded="false">看答案</button><div class="answer">30°。頂角要 60°，所以 θ = 60° ÷ 2 = 30°。</div></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="set-square">
+      <h2 id="set-square">五、三角板組合：生活中最常用</h2>
+      <div class="quiz">
+        <div class="quiz-item"><p>16. 用兩塊三角板拼角：45° + 30° = 75°，90° + 45° = 135°，60° + 45° = 105°，可以拼出哪些鈍角？</p><button type="button" aria-expanded="false">看答案</button><div class="answer">135° 和 105° 是鈍角，75° 是銳角。把兩個角加起來，看有沒有超過 90°。</div></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="trap">
+      <h2 id="trap">六、判斷陷阱題</h2>
+      <div class="quiz">
+        <div class="quiz-item"><p>17. 有一個角是直角，另外兩個角是 50° 和 40°，是等腰直角三角形嗎？</p><button type="button" aria-expanded="false">看答案</button><div class="answer">不是。兩個銳角不一樣大，兩條直角邊也不一樣長。</div></div>
+        <div class="quiz-item"><p>18. 正三角形是銳角三角形嗎？是等腰三角形嗎？</p><button type="button" aria-expanded="false">看答案</button><div class="answer">兩個都是。三個角都是 60°，所以是銳角三角形；三邊都相等，也符合等腰三角形「有兩邊相等」的條件。</div></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="back">
+      <h2 id="back">做完了，回去複習</h2>
+      <p>如果有題目想錯了，回去看看正三角形和等腰直角三角形的定義，再想一次。</p>
+      <p><a class="cta" href="./triangles.html">回三角形小書房</a></p>
+    </section>
+  </main>
+  <footer class="wrap">三角形延伸題目 · 南一數學四上第五單元 · <a href="./index.html">回學習小書房首頁</a></footer>
+  <script>
+    (function () {
+      document.querySelectorAll('.quiz button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var a = b.nextElementSibling;
+          var open = a.classList.toggle('open');
+          b.setAttribute('aria-expanded', open ? 'true' : 'false');
+          b.textContent = open ? '收起答案' : '看答案';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
