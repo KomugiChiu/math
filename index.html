@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#51439a">
-  <meta name="description" content="國小四年級學習小書房：四則運算應用題與康軒國語四上第7～12課成語。選擇今天的練習，慢慢想、輕鬆學。">
-  <title>學習小書房｜四則運算與成語</title>
+  <meta name="description" content="國小四年級學習小書房，分為國語與數學兩區：康軒四上成語、句型與四則運算應用題。選擇今天的練習，慢慢想、輕鬆學。">
+  <title>學習小書房｜國語與數學</title>
   <style>
     :root { color-scheme: light; --ink: #28243c; --muted: #625f74; --purple: #51439a; --green: #17624f; --border: #dfdce9; }
     * { box-sizing: border-box; }
@@ -27,7 +27,22 @@
     .subject-head { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
     .subject-icon { width: 60px; height: 60px; flex-shrink: 0; display: grid; place-items: center; background: var(--tint); border-radius: 17px; color: var(--accent); font-size: 35px; font-weight: 750; }
     .subject-label { color: var(--accent); font-size: 14px; font-weight: 750; margin: 0; }
-    h2 { margin: 0; font-size: 28px; line-height: 1.6; }
+    h3 { margin: 0; font-size: 28px; line-height: 1.6; }
+    .subject-group { margin-bottom: 38px; scroll-margin-top: 24px; }
+    .group-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .group-heading h2 { margin: 0; font-size: 25px; line-height: 1.6; }
+    .group-heading p { margin: 0; font-size: 15px; color: var(--muted); }
+    .group-heading .group-mark { height: 36px; width: 36px; border-radius: 10px; display: grid; place-items: center; background: #efecfb; color: var(--purple); font-weight: 800; font-family: serif; }
+    .math-group .group-mark { background: #e7f2ed; color: var(--green); }
+    .math-group .subjects { grid-template-columns: 1fr; }
+    .math-group .subject { display: grid; grid-template-columns: 1fr auto; column-gap: 36px; }
+    .math-group .subject-head, .math-group .description, .math-group .tags { grid-column: 1; }
+    .math-group .start { grid-column: 2; grid-row: 1 / 4; align-self: center; margin: 0; }
+    .math-group .tags { margin-bottom: 0; }
+    .subject-jumps { display: flex; gap: 12px; margin-top: 22px; }
+    .subject-jumps a { color: var(--purple); text-decoration: none; border: 1px solid var(--border); border-radius: 9px; background: white; padding: 7px 18px; font-size: 15px; font-weight: 700; }
+    .subject-jumps a:last-child { color: var(--green); }
+    .subject-jumps a:hover { background: #eeecf6; }
     .description { margin: 0 0 21px; color: var(--muted); font-size: 17px; }
     .tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 28px; list-style: none; }
     .tags li { padding: 4px 11px; background: var(--tint); border-radius: 7px; color: var(--accent); font-size: 14px; }
@@ -47,7 +62,13 @@
       .intro { font-size: 17px; }
       .subjects { grid-template-columns: 1fr; gap: 19px; }
       .subject { padding: 26px; }
-      h2 { font-size: 26px; }
+      h3 { font-size: 26px; }
+      .math-group .subject { display: flex; }
+      .math-group .tags { margin-bottom: 28px; }
+      .math-group .start { margin-top: auto; }
+      .group-heading { align-items: flex-start; }
+      .group-heading h2 { font-size: 23px; }
+      .group-heading p { font-size: 14px; }
       .start { width: 100%; }
       .tip { display: block; padding: 18px 20px; }
       .tip strong { display: block; margin-bottom: 5px; }
@@ -61,22 +82,37 @@
     <section class="hero" aria-labelledby="page-title">
       <p class="eyebrow">每天學一點，慢慢變熟練</p>
       <h1 id="page-title">今天，<br><span>想練習哪一個？</span></h1>
-      <p class="intro">讀懂一道題，認識一個成語。<br>選一個主題開始，用自己的步調，把每個小地方想清楚。</p>
+      <p class="intro">讀懂一道題，認識一個成語，說好一句話。<br>選一個主題開始，用自己的步調，把每個小地方想清楚。</p>
+      <nav class="subject-jumps" aria-label="學科選擇"><a href="#chinese">國語學習</a><a href="#math">數學練習</a></nav>
     </section>
-    <div class="subjects" aria-label="學習主題">
-      <section class="subject" aria-labelledby="math-title">
-        <div class="subject-head"><span class="subject-icon" aria-hidden="true">＋</span><div><p class="subject-label">數學 · 應用題</p><h2 id="math-title">四則運算</h2></div></div>
-        <p class="description">先讀題、想想數量關係，再打開正確算式與解說，練習用一個算式解題。</p>
-        <ul class="tags" aria-label="四則運算內容"><li>10 道應用題</li><li>合併算式</li><li>步驟解說</li></ul>
-        <a class="start" href="./arithmetic.html">開始四則運算練習</a>
-      </section>
-      <section class="subject chinese" aria-labelledby="chinese-title">
-        <div class="subject-head"><span class="subject-icon" aria-hidden="true">語</span><div><p class="subject-label">國語 · 康軒四上第 7～12 課</p><h2 id="chinese-title">成語小書房</h2></div></div>
-        <p class="description">把四個字的意思用簡單的話讀懂，再讀生活例句，試著說一句自己的句子。</p>
-        <ul class="tags" aria-label="成語學習內容"><li>36 個成語</li><li>白話解釋</li><li>72 個例句</li></ul>
-        <a class="start" href="./idioms.html">開始成語學習</a>
-      </section>
-    </div>
+    <section class="subject-group" id="chinese" aria-labelledby="chinese-group-title">
+      <header class="group-heading"><span class="group-mark" aria-hidden="true">語</span><div><h2 id="chinese-group-title">國語</h2><p>康軒四年級上學期 · 第 7～12 課</p></div></header>
+      <div class="subjects">
+        <article class="subject chinese" aria-labelledby="idioms-title">
+          <div class="subject-head"><span class="subject-icon" aria-hidden="true">成</span><div><p class="subject-label">讀懂意思 · 學會運用</p><h3 id="idioms-title">成語小書房</h3></div></div>
+          <p class="description">把四個字的意思用簡單的話讀懂，再讀生活例句，試著說一句自己的句子。</p>
+          <ul class="tags" aria-label="成語學習內容"><li>36 個成語</li><li>白話解釋</li><li>72 個例句</li></ul>
+          <a class="start" href="./idioms.html">開始成語學習</a>
+        </article>
+        <article class="subject chinese" aria-labelledby="patterns-title">
+          <div class="subject-head"><span class="subject-icon" aria-hidden="true">句</span><div><p class="subject-label">認識句型 · 說清楚想法</p><h3 id="patterns-title">句型小書房</h3></div></div>
+          <p class="description">用簡單的話認識句型，讀兩個生活例句，也練習把用詞不合適的句子改好。</p>
+          <ul class="tags" aria-label="句型學習內容"><li>10 個句型</li><li>20 個例句</li><li>2 個修句練習</li></ul>
+          <a class="start" href="./sentence-patterns.html">開始句型學習</a>
+        </article>
+      </div>
+    </section>
+    <section class="subject-group math-group" id="math" aria-labelledby="math-group-title">
+      <header class="group-heading"><span class="group-mark" aria-hidden="true">數</span><div><h2 id="math-group-title">數學</h2><p>先想數量關係，再練習解題</p></div></header>
+      <div class="subjects">
+        <article class="subject" aria-labelledby="math-title">
+          <div class="subject-head"><span class="subject-icon" aria-hidden="true">＋</span><div><p class="subject-label">數學 · 應用題</p><h3 id="math-title">四則運算</h3></div></div>
+          <p class="description">先讀題、想想數量關係，再打開正確算式與解說，練習用一個算式解題。</p>
+          <ul class="tags" aria-label="四則運算內容"><li>10 道應用題</li><li>合併算式</li><li>步驟解說</li></ul>
+          <a class="start" href="./arithmetic.html">開始四則運算練習</a>
+        </article>
+      </div>
+    </section>
     <aside class="tip"><strong>學習小提醒</strong><span>先自己想一想，再看解說。學會之後，試著用自己的話說給家人聽。</span></aside>
   </main>
   <footer class="wrap">每天練習一點點，讓理解慢慢累積。</footer>
