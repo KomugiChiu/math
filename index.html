@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#51439a">
-  <meta name="description" content="國小四年級學習小書房：四則運算應用題、三角形與康軒國語四上與四下成語。選擇今天的練習，慢慢想、輕鬆學。">
-  <title>學習小書房｜四則運算、三角形與成語</title>
+  <meta name="description" content="國小四年級學習小書房：四則運算應用題、三角形、分數與康軒國語四上與四下成語。選擇今天的練習，慢慢想、輕鬆學。">
+  <title>學習小書房｜四則運算、三角形、分數與成語</title>
   <style>
     :root { color-scheme: light; --ink: #28243c; --muted: #625f74; --purple: #51439a; --green: #17624f; --border: #dfdce9; }
     * { box-sizing: border-box; }
@@ -25,6 +25,7 @@
     .subject { --accent: var(--green); --tint: #e7f2ed; display: flex; flex-direction: column; align-items: flex-start; padding: 32px; border: 1px solid var(--border); border-radius: 22px; background: #fff; box-shadow: 0 4px 16px #28243c04; }
     .subject.chinese { --accent: var(--purple); --tint: #efecfb; }
     .subject.triangle { --accent: #b45309; --tint: #fef3c7; }
+    .subject.fraction { --accent: #0e7490; --tint: #cffafe; }
     .subject-head { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
     .subject-icon { width: 60px; height: 60px; flex-shrink: 0; display: grid; place-items: center; background: var(--tint); border-radius: 17px; color: var(--accent); font-size: 35px; font-weight: 750; }
     .subject-label { color: var(--accent); font-size: 14px; font-weight: 750; margin: 0; }
@@ -80,6 +81,12 @@
           <a class="start" href="./triangles.html">開始認識三角形</a>
           <a class="start" href="./triangles-exercises.html">延伸題目 18 題</a>
         </nav>
+      </section>
+      <section class="subject fraction" aria-labelledby="fraction-title">
+        <div class="subject-head"><span class="subject-icon" aria-hidden="true">分</span><div><p class="subject-label">數學 · 南一四上</p><h2 id="fraction-title">分數小書房</h2></div></div>
+        <p class="description">認識真分數、假分數、帶分數，學會互換、分數數線和同分母比大小。</p>
+        <ul class="tags" aria-label="分數學習內容"><li>假分數互換</li><li>分數數線</li><li>整數相除</li><li>小測驗</li></ul>
+        <a class="start" href="./fractions.html">開始認識分數</a>
       </section>
       <section class="subject chinese" aria-labelledby="chinese-title">
         <div class="subject-head"><span class="subject-icon" aria-hidden="true">語</span><div><p class="subject-label">國語 · 康軒四年級</p><h2 id="chinese-title">成語小書房</h2></div></div>
