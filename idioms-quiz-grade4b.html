@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#51439a">
+<title>四下成語測驗｜學習小書房</title>
+<style>
+:root{color-scheme:light;--accent:#51439a;--ink:#26233a;--muted:#625f74;--line:#d8d1e9;--light:#f0ecfa;--paper:#fff;--bg:#f7f7fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1.08rem/1.65 system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}a{color:var(--accent);text-underline-offset:.22em}a:focus-visible,button:focus-visible{outline:3px solid #ac6209;outline-offset:3px}
+.wrap{width:min(100% - 2rem,43rem);margin-inline:auto}header{background:var(--paper);border-bottom:1px solid var(--line)}nav{display:flex;gap:.5rem 1.2rem;flex-wrap:wrap;padding:.8rem 0;font-size:.94rem}
+main{padding:clamp(1.4rem,5vw,3rem) 0 2.5rem}h1,h2,p{margin:0}h1{font-size:clamp(1.65rem,6vw,2.6rem);line-height:1.25;margin:.3rem 0 .7rem}h2{line-height:1.55;font-size:clamp(1.14rem,4.5vw,1.42rem)}.eyebrow{color:var(--accent);font-size:.9rem;font-weight:750;letter-spacing:.06em}.muted{color:var(--muted)}
+.panel{margin-top:1.25rem;background:var(--paper);border:1px solid var(--line);border-radius:1rem;padding:clamp(.85rem,4vw,1.65rem);overflow-wrap:break-word}
+.progress{display:flex;justify-content:space-between;gap:.5rem;font-size:.9rem;font-weight:700}progress{display:block;width:100%;height:.65rem;margin:.4rem 0 1rem;accent-color:var(--accent)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin:1rem 0}.choices button,.action{min-height:48px;border-radius:.65rem;font:inherit;font-weight:700;cursor:pointer;padding:.55rem .8rem}
+.choices button{text-align:left;background:var(--light);border:1px solid var(--line);color:var(--ink)}.choices button:not(:disabled):hover{border-color:var(--accent)}.choices button:disabled{cursor:default;opacity:1}.choices button[data-result="correct"]{background:#e4f4e8;border-color:#589367;color:#19562c}.choices button[data-result="incorrect"]{background:#fce9e8;border-color:#b7635d;color:#822f29}
+.feedback:not(:empty){background:#f6f3fc;border-radius:.65rem;padding:.7rem .85rem;margin-bottom:.8rem}.action{color:white;background:var(--accent);border:1px solid var(--accent)}.action:disabled{color:var(--muted);background:#eeecf2;border-color:var(--line);cursor:default}.actions{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}.summary{margin:.45rem 0 1rem}
+[hidden]{display:none!important}@media(max-width:35rem){.choices{grid-template-columns:1fr}}
+.lesson-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.65rem;margin-top:1rem}.lesson-card{display:flex;flex-direction:column;justify-content:center;min-height:3.5rem;text-decoration:none;padding:.65rem .8rem;border-radius:.65rem;border:1px solid var(--line);background:var(--light);font-weight:700}.lesson-card:hover{border-color:var(--accent)}.lesson-card small{font-weight:600;color:var(--muted)}.nav-row{margin-bottom:.55rem}.lesson-info{margin-bottom:.75rem}
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="學習導覽"><a href="./index.html" data-offline="https://komugichiu.github.io/study/">學習首頁</a><a href="./idioms-quiz-grade4a.html">四上成語測驗</a></nav></header>
+<main class="wrap">
+<p class="eyebrow">康軒國語四下 · 第 1～12 課</p>
+<h1>四下成語測驗</h1>
+<p class="muted">先選一課。每課 6 題，每題 4 個選項都來自該課。</p>
+<noscript><p class="panel">請開啟 JavaScript 後再選課作答。</p></noscript>
+<section class="panel" id="menu" aria-labelledby="menu-title">
+<h2 id="menu-title" tabindex="-1">選擇課次</h2>
+<div class="lesson-list"><a class="lesson-card" href="#lesson-1"><small>第 1 課</small>一束鮮花</a>
+<a class="lesson-card" href="#lesson-2"><small>第 2 課</small>心動不如行動</a>
+<a class="lesson-card" href="#lesson-3"><small>第 3 課</small>選拔動物之星</a>
+<a class="lesson-card" href="#lesson-4"><small>第 4 課</small>米食飄香</a>
+<a class="lesson-card" href="#lesson-5"><small>第 5 課</small>讀書報告——藍色小洋裝</a>
+<a class="lesson-card" href="#lesson-6"><small>第 6 課</small>我愛鹿港</a>
+<a class="lesson-card" href="#lesson-7"><small>第 7 課</small>未來的模樣</a>
+<a class="lesson-card" href="#lesson-8"><small>第 8 課</small>動物老師的智慧</a>
+<a class="lesson-card" href="#lesson-9"><small>第 9 課</small>向太空出發</a>
+<a class="lesson-card" href="#lesson-10"><small>第 10 課</small>小青蛙想看海</a>
+<a class="lesson-card" href="#lesson-11"><small>第 11 課</small>窗前的月光</a>
+<a class="lesson-card" href="#lesson-12"><small>第 12 課</small>如來佛的手掌心</a></div>
+</section>
+<section class="panel" id="quiz" aria-labelledby="question" hidden>
+<p class="nav-row"><a href="#lessons">返回選課</a></p>
+<p id="lesson-info" class="eyebrow lesson-info"></p>
+<div class="progress"><span id="count"></span><span id="score"></span></div>
+<progress id="progress" aria-label="作答進度" max="6" value="0"></progress>
+<h2 id="question" tabindex="-1"></h2>
+<div class="choices" id="choices" role="group" aria-label="成語選項"></div>
+<p class="feedback" id="feedback" role="status" aria-atomic="true"></p>
+<button class="action" id="next" type="button" disabled>下一題</button>
+</section>
+<section class="panel" id="results" aria-labelledby="result-title" hidden>
+<h2 id="result-title" tabindex="-1">完成測驗！</h2>
+<p class="summary" id="summary"></p>
+<div class="actions"><button class="action" id="retry" type="button">再練一次</button><a id="review" href="./index.html">複習本課成語</a><a href="#lessons">返回選課</a></div>
+</section>
+</main>
+<script type="application/json" id="lesson-data">[{"number":1,"title":"一束鮮花","review":"./idioms-grade4b-1-6.html#lesson-1","questions":[["不求甚解","讀遊戲規則時，我＿＿＿＿，難怪第一局一直犯規。","只看個大概，遇到不懂的地方也沒再問。"],["雜七雜八","弟弟的抽屜裡放著＿＿＿＿的小玩具。","各種不同的東西混在一起，沒有好好整理。"],["風調雨順","農夫希望今年＿＿＿＿，田裡能收成更多稻米。","該下雨時就有雨，風也不太強，田裡的作物長得好。"],["暢所欲言","班會上，老師讓大家＿＿＿＿，一起想校外教學的地點。","可以放心把自己想說的話說出來。"],["漸入佳境","我剛學直排輪時常跌倒，練了幾週後才＿＿＿＿。","剛開始可能普通或不太順，後來越來越好。"],["無微不至","我生病時，外婆對我的照顧＿＿＿＿。","連很小的需要都留意到了，照顧得很仔細。"]]},{"number":2,"title":"心動不如行動","review":"./idioms-grade4b-1-6.html#lesson-2","questions":[["夜以繼日","為了趕在展覽前修好模型，團隊＿＿＿＿地工作。","為了完成一件事，從白天忙到晚上，接連努力。"],["不可或缺","水是植物生長＿＿＿＿的條件。","少了這樣東西或這個人，事情就很難順利完成。"],["川流不息","早上上學時，校門前的車輛＿＿＿＿。","形容人或車一批接一批，幾乎沒有停下來。"],["有備無患","出發前先下載離線地圖，到了山裡沒訊號也能＿＿＿＿。","先想到可能發生的問題，把需要的東西準備好。"],["層出不窮","園遊會的遊戲點子＿＿＿＿，大家討論得很熱烈。","一個出現後又來一個，多得好像永遠也數不完。"],["問心無愧","雖然比賽失利，我已按規則全力以赴，仍然＿＿＿＿。","想一想自己的所作所為，覺得對得起自己的良心。"]]},{"number":3,"title":"選拔動物之星","review":"./idioms-grade4b-1-6.html#lesson-3","questions":[["心照不宣","我們和爸爸＿＿＿＿，悄悄把媽媽的生日禮物藏好。","兩個人都懂眼前的情況，互相看一眼就知道了。"],["變本加厲","有人提醒他別亂丟垃圾，他卻＿＿＿＿，連飲料杯也丟在地上。","原來已經不好，後來反而變得更糟。"],["承先啟後","社區的年輕人學會老手藝後開課教孩子，讓傳統技藝＿＿＿＿。","把以前留下的好東西傳下去，也想出新的做法。"],["拭目以待","新球隊能不能拿下首勝，大家都＿＿＿＿。","好像擦亮眼睛等著看，表示很想知道結果。"],["雀屏中選","全班有五人報名主持，最後小琳＿＿＿＿。","很多人一起參加，最後你被選上了。"],["寸步不離","姊姊從房間走到客廳，小狗就跟到客廳，連她倒水時也緊緊跟著，簡直＿＿＿＿。","一直待在對方身邊，對方走到哪裡就跟到哪裡。"]]},{"number":4,"title":"米食飄香","review":"./idioms-grade4b-1-6.html#lesson-4","questions":[["蒸蒸日上","叔叔的小書店增加了親子活動，生意＿＿＿＿。","一天比一天有進步，情況越來越興旺。"],["方興未艾","校園閱讀風氣剛開始盛行，新讀書會還在陸續成立，正是＿＿＿＿的時候。","一件事正在熱起來，勢頭還會持續。"],["期期艾艾","他第一次上臺，緊張得＿＿＿＿，差點忘了自我介紹。","說話時常常卡住，幾個字重複了好幾次。"],["順水推舟","同學們都想練球，老師便＿＿＿＿，成立了午休後的練球小組。","事情已經朝某個方向走，就趁這個機會推它一把。"],["康莊大道","走出蜿蜒的小巷後，我們踏上通往車站的＿＿＿＿。","路又寬又好走，也可以形容前途順利。"],["鹹魚翻身","那支連輸三場的隊伍＿＿＿＿，最後闖進決賽。","原本不被看好或過得不順，後來得到機會，情況大變。"]]},{"number":5,"title":"讀書報告——藍色小洋裝","review":"./idioms-grade4b-1-6.html#lesson-5","questions":[["亭亭玉立","池塘裡的荷花＿＿＿＿，吸引大家停下來欣賞。","站得高高直直，姿態又優美。"],["隔靴搔癢","水壺一直漏水，只擦桌面就像＿＿＿＿。","腳癢卻隔著靴子抓，怎麼做都碰不到真正需要處理的地方。"],["故步自封","球隊若＿＿＿＿，已被看透的戰術就很難再奏效。","一直守著原本的方法，連試試新方法都不願意。"],["讚不絕口","大家對妹妹做的紙飛機＿＿＿＿，還請她教怎麼摺。","覺得很好，忍不住稱讚一次又一次。"],["繪聲繪影","他把迷路的經過說得＿＿＿＿，彷彿我們也在森林裡。","說得有聲有色，聽的人彷彿看見當時的畫面。"],["原封不動","哥哥把借來的拼圖＿＿＿＿地還給我。","放回去時和拿到時一模一樣，沒有改動。"]]},{"number":6,"title":"我愛鹿港","review":"./idioms-grade4b-1-6.html#lesson-6","questions":[["拋磚引玉","我先提議交換舊書，希望＿＿＿＿，讓大家想出更多園遊會點子。","先說說自己想到的一個點子，讓大家接著想出更好的。"],["拐彎抹角","你是想借我的彩色筆吧？直接說就好，何必＿＿＿＿。","說了好多旁邊的事，卻一直沒說到真正想說的事。"],["狹路相逢","兩個剛吵完架的同學在窄窄的樓梯上＿＿＿＿。","兩個本來不想見面的人，偏偏在躲不開的地方遇上了。"],["孤芳自賞","他總是＿＿＿＿，覺得只有自己的作品值得展出。","覺得自己的本領最好，也不太願意聽別人的想法。"],["見縫插針","上學前還有幾分鐘，她＿＿＿＿，複習了一頁單字。","找到一點可用的時間或空間，就趕快用上。"],["不言而喻","大家看見隊長埋頭收拾器材，他的責任感＿＿＿＿。","光看情況就能懂，不用再多說。"]]},{"number":7,"title":"未來的模樣","review":"./idioms-grade4b-7-12.html#lesson-7","questions":[["蛛絲馬跡","我循著花盆旁的泥腳印，找到了小狗溜進房間的＿＿＿＿。","就像很細的蜘蛛絲或地上淡淡的腳印，要仔細找才看得出來。"],["扶老攜幼","元宵節晚上，許多人＿＿＿＿到公園看花燈。","大人扶著走得慢的長輩，也牽著年幼的孩子一起走。"],["畫餅充飢","光想著過年要存多少錢，卻每天把零用錢花光，只是＿＿＿＿。","光看畫出來的餅，肚子還是會餓。"],["物換星移","多年後重回老家，＿＿＿＿，記憶中的小路已成了大街。","時間慢慢過去，周圍的樣子也跟以前不同了。"],["淋漓盡致","妹妹把故事中小貓的緊張表情畫得＿＿＿＿。","把想表現的東西完整地表現出來，細節也沒有漏掉。"],["勢均力敵","這兩班在拔河比賽中＿＿＿＿，繩子好久都沒移動。","兩邊差不多厲害，一時看不出誰會贏。"]]},{"number":8,"title":"動物老師的智慧","review":"./idioms-grade4b-7-12.html#lesson-8","questions":[["易如反掌","對每天練習摺紙的弟弟來說，摺出一艘紙船＿＿＿＿。","簡單得像把手掌翻過來一樣。"],["提綱挈領","老師先＿＿＿＿地說明分組任務，再請大家看詳細步驟。","先把最重要的地方說清楚，其他部分就容易理解。"],["拍案叫絕","魔術師突然從空盒變出紙花，觀眾＿＿＿＿。","覺得太精采了，好到忍不住用力拍桌稱讚。"],["舉棋不定","我在合唱團和桌球社之間＿＿＿＿。","像拿起一顆棋子，卻拿不定主意要下在哪裡。"],["潛移默化","爸爸每天看書，我在＿＿＿＿中也養成了閱讀的習慣。","天天和某些人相處，慢慢學到他們的習慣，自己起初也沒發現。"],["追根究柢","魚缸的水總變濁，我＿＿＿＿，才找到堵住的過濾器。","一直往下找，直到弄清楚真正的原因。"]]},{"number":9,"title":"向太空出發","review":"./idioms-grade4b-7-12.html#lesson-9","questions":[["引人入勝","這本偵探小說＿＿＿＿，我一口氣讀了三章。","故事或景色太吸引人，讓人想一直看下去。"],["臥薪嘗膽","球隊輸了決賽後＿＿＿＿，每天練好失分最多的防守。","把失敗記在心裡，忍受辛苦，一直努力下去。"],["躍躍欲試","老師拿出火山模型，全班都＿＿＿＿。","看到好玩的挑戰，等不及想自己動手。"],["塞翁失馬","我沒選上班長，卻因此有時間加入喜歡的樂團，真是＿＿＿＿。","現在看起來吃虧，過一陣子才發現它也帶來機會。"],["牛刀小試","姊姊是得過大獎的畫家。替班上畫一張小海報，她稍微露一手就畫好了，這只是＿＿＿＿。","很厲害的人先做一件小事，讓大家看到一點本領。"],["津津有味","媽媽烤的地瓜香甜，弟弟吃得＿＿＿＿。","好吃到一口接一口，也可以說看得或聽得很入迷。"]]},{"number":10,"title":"小青蛙想看海","review":"./idioms-grade4b-7-12.html#lesson-10","questions":[["滄海遺珠","這張未入選的畫作十分出色，我覺得是＿＿＿＿。","像漂亮的珍珠掉在大海裡，明明很棒，卻沒被找到。"],["弱不禁風","小貓生病時看來＿＿＿＿，後來在細心照顧下恢復健康。","瘦弱到像一陣風就能吹倒。"],["集思廣益","為了替新圖書角命名，我們請全班＿＿＿＿。","大家把各自的點子拿出來討論，一起想出更好的辦法。"],["無妄之災","我停在車架上的腳踏車被倒下的招牌砸壞，真是＿＿＿＿。","自己好端端的，卻突然受到意想不到的牽連或損害。"],["滾瓜爛熟","妹妹把表演的臺詞背得＿＿＿＿。","熟到不用想很久，就能順順地背出來。"],["不遺餘力","同學們＿＿＿＿地清理海灘，把垃圾一袋袋裝起來。","能做的都做了，一點力氣也不保留。"]]},{"number":11,"title":"窗前的月光","review":"./idioms-grade4b-7-12.html#lesson-11","questions":[["骨瘦如柴","剛被救援的小狗＿＿＿＿，吃了幾週營養餐才有精神。","瘦到骨頭很明顯，像一根根細細的木柴。"],["雪上加霜","表演前音響壞了，主唱又突然失聲，真是＿＿＿＿。","本來已經很不順，又發生一件壞事，情況變得更糟。"],["相映成趣","紅磚屋和屋旁的白色小花彼此襯托，讓院子顯得更有趣，真是＿＿＿＿。","兩種景物放在一起剛好互相襯托，看起來特別好看。"],["不念舊惡","小哲誠心道歉後，同學＿＿＿＿，願意再和他同組。","願意放下別人以前做錯的事，重新和對方相處。"],["不置可否","老師對改時間的提議＿＿＿＿，表示要等大家都到齊再討論。","聽完意見後，沒有說好，也沒有說不好。"],["孤陋寡聞","我對野鳥＿＿＿＿，連常見的幾種都分不清。","看的、聽的都不多，所以對有些事情不太了解。"]]},{"number":12,"title":"如來佛的手掌心","review":"./idioms-grade4b-7-12.html#lesson-12","questions":[["並駕齊驅","接力到最後一棒，兩班的選手仍＿＿＿＿。","像兩輛車並排一起前進，誰也沒有明顯落後。"],["筋疲力竭","搬完所有的書箱，我們已經＿＿＿＿。","累得連抬手或再走幾步都覺得困難。"],["不修邊幅","哥哥放假在家總有些＿＿＿＿，頭髮亂翹也不梳。","衣服、頭髮有些凌亂，自己卻不太在意。"],["參差不齊","這排盆栽的高度＿＿＿＿，擺起來很有層次。","有的長有的短，有的高有的低，看起來不整齊。"],["雙管齊下","我一邊聽錄音，一邊開口跟讀，＿＿＿＿練習英文。","同一個目標，用兩個辦法一起做。"],["才高八斗","故事中的詩人＿＿＿＿，看見河上的月亮就能寫出好詩。","寫文章或作詩特別有本領，讓人覺得很了不起。"]]}]</script>
+<script>
+(() => {
+  'use strict';
+  const el = id => document.getElementById(id);
+  const lessons = JSON.parse(el('lesson-data').textContent);
+  let lesson, bank, words;
+  function shuffled(values) {
+    const copy = [...values];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+  let order, index, correct, answered;
+  function display(focus) {
+    const [answer, question, explanation] = order[index];
+    answered = false;
+    el('count').textContent = '第 ' + (index + 1) + ' 題／共 ' + bank.length + ' 題';
+    el('score').textContent = '答對 ' + correct + ' 題';
+    el('progress').value = index;
+    el('question').textContent = question;
+    el('feedback').textContent = '';
+    el('next').disabled = true;
+    el('next').textContent = index + 1 === bank.length ? '看成績' : '下一題';
+    const choices = el('choices');
+    choices.replaceChildren();
+    const options = shuffled([answer, ...shuffled(words.filter(word => word !== answer)).slice(0, 3)]);
+    options.forEach((word, i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = 'ABCD'[i] + '．' + word;
+      button.addEventListener('click', () => {
+        if (answered) return;
+        answered = true;
+        const right = word === answer;
+        if (right) correct++;
+        [...choices.children].forEach((option, j) => {
+          option.disabled = true;
+          if (options[j] === answer) option.dataset.result = 'correct';
+          else if (j === i) option.dataset.result = 'incorrect';
+        });
+        el('progress').value = index + 1;
+        el('score').textContent = '答對 ' + correct + ' 題';
+        el('feedback').textContent = (right ? '答對了！' : '正確答案是「' + answer + '」。') + explanation;
+        el('next').disabled = false;
+        el('next').focus({preventScroll:true});
+      });
+      choices.append(button);
+    });
+    if (focus) el('question').focus();
+  }
+  function start(selected, focus) {
+    lesson = selected;
+    bank = lesson.questions;
+    words = bank.map(([word]) => word);
+    el('menu').hidden = true;
+    el('lesson-info').textContent = '第 ' + lesson.number + ' 課｜' + lesson.title;
+    el('review').href = lesson.review;
+    order = shuffled(bank);
+    index = correct = 0;
+    el('quiz').hidden = false;
+    el('results').hidden = true;
+    display(focus);
+  }
+  el('next').addEventListener('click', () => {
+    if (!lesson || !answered) return;
+    index++;
+    if (index < bank.length) {
+      display(true);
+    } else {
+      el('quiz').hidden = true;
+      el('results').hidden = false;
+      el('summary').textContent = '第 ' + lesson.number + ' 課答對 ' + correct + '／' + bank.length + ' 題。' +
+        (correct === bank.length ? '六個成語都答對了！' : '可以先複習成語，再練一次。');
+      el('result-title').focus();
+    }
+  });
+  el('retry').addEventListener('click', () => { if (lesson) start(lesson, true); });
+  function route(focus) {
+    const match = /^#lesson-([0-9]+)$/.exec(location.hash);
+    const selected = match && lessons.find(item => item.number === Number(match[1]));
+    if (selected) {
+      start(selected, focus);
+    } else {
+      lesson = null;
+      el('menu').hidden = false;
+      el('quiz').hidden = true;
+      el('results').hidden = true;
+      if (focus) el('menu-title').focus();
+    }
+  }
+  window.addEventListener('hashchange', () => route(true));
+  route(false);
+})();
+</script>
+</body>
+</html>
