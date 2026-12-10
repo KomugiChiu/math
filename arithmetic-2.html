@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17624f">
+  <meta name="description" content="國小四年級四則運算練習第二回，10道全新應用題。先理解數量關係，再打開正確算式與解說，練習用一個算式解題。">
+  <title>小小數學家｜四則運算練習（二）</title>
+  <style>
+    :root { color-scheme: light; --ink: #183c34; --green: #17624f; --muted: #526960; --line: #d6e3dc; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f3f7f4; color: var(--ink); font-family: system-ui, -apple-system, "Noto Sans TC", "Microsoft JhengHei", sans-serif; font-size: 18px; line-height: 1.8; }
+    button { font: inherit; }
+    .wrap { width: min(1100px, calc(100% - 48px)); margin-inline: auto; }
+    .topbar { background: #fff; border-bottom: 1px solid var(--line); }
+    .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 800; letter-spacing: .06em; }
+    .brand-icon { display: grid; place-items: center; width: 38px; height: 38px; background: var(--green); border-radius: 12px; color: white; font-size: 28px; line-height: 1; }
+    .grade { color: var(--muted); font-size: 15px; }
+    .grade a { color: var(--green); text-underline-offset: 4px; }
+    .hero { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 40px; padding-block: 54px 36px; }
+    .eyebrow { margin: 0 0 10px; color: var(--green); font-size: 15px; font-weight: 700; letter-spacing: .12em; }
+    h1 { font-size: clamp(30px, 4vw, 44px); line-height: 1.45; letter-spacing: .02em; margin: 0 0 16px; }
+    .intro { color: var(--muted); max-width: 640px; margin: 0; }
+    .symbols { display: grid; grid-template-columns: repeat(2, 66px); gap: 10px; transform: rotate(7deg); margin-right: 14px; }
+    .symbols span { display: grid; place-items: center; width: 66px; height: 66px; border-radius: 18px; font-weight: 700; font-size: 42px; line-height: 1; background: #dcece4; color: var(--green); }
+    .symbols span:nth-child(2), .symbols span:nth-child(3) { background: #f6df9a; color: #715018; }
+    .guide { display: flex; gap: 12px; align-items: baseline; padding: 18px 22px; background: #e4efe8; border-radius: 14px; margin-bottom: 38px; font-size: 16px; }
+    .guide strong { flex-shrink: 0; color: var(--green); }
+    .section-title { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+    h2 { font-size: 22px; margin: 0; }
+    .section-title p { color: var(--muted); font-size: 15px; margin: 0; }
+    .questions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
+    .card { border: 1px solid var(--line); border-radius: 20px; background: #fff; padding: 28px; box-shadow: 0 4px 14px #183c3404; }
+    .card-head { display: flex; gap: 12px; align-items: center; margin-bottom: 18px; }
+    .number { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #eaf2ed; color: var(--green); font-size: 15px; font-weight: 800; flex-shrink: 0; }
+    h3 { margin: 0; font-size: 16px; color: var(--muted); font-weight: 600; }
+    .question { font-size: 19px; line-height: 1.9; margin: 0 0 24px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .toggle { border: 1px solid var(--green); border-radius: 10px; padding: 10px 16px; cursor: pointer; font-size: 16px; font-weight: 650; min-height: 48px; background: var(--green); color: #fff; transition: background .15s; }
+    .toggle:hover { background: #104d3d; }
+    .toggle.secondary { background: #fff; color: var(--green); border-color: #aac7b9; }
+    .toggle.secondary:hover { background: #edf5f0; }
+    .toggle:focus-visible { outline: 3px solid #b57b0a; outline-offset: 4px; }
+    .panel { margin-top: 16px; padding: 18px; border-radius: 12px; background: #edf5f0; overflow-wrap: anywhere; }
+    .panel.explanation { background: #fff8e7; }
+    .panel h4 { margin: 0 0 6px; font-size: 15px; color: var(--green); }
+    .panel.explanation h4 { color: #785318; }
+    .panel p { margin: 0; font-size: 17px; }
+    .panel .formula { font-size: 20px; font-weight: 750; line-height: 1.8; }
+    .panel .steps { margin: 10px 0 0; padding-left: 1.5em; font-size: 17px; }
+    .panel .steps li + li { margin-top: 8px; }
+    .practice-nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 26px; }
+    .practice-nav a { padding: 9px 18px; border: 1px solid #aac7b9; border-radius: 10px; background: #fff; color: var(--green); text-decoration: none; font-size: 16px; font-weight: 650; }
+    .practice-nav a[aria-current="page"] { background: var(--green); border-color: var(--green); color: #fff; }
+    .practice-nav a:hover { background: #e4efe8; color: var(--ink); }
+    .practice-nav a:focus-visible { outline: 3px solid #b57b0a; outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    footer { padding-block: 42px 32px; color: var(--muted); text-align: center; font-size: 15px; }
+    noscript p { padding: 16px; border: 1px solid var(--line); background: #fff8e7; }
+    @media (max-width: 760px) {
+      .wrap { width: min(600px, calc(100% - 32px)); }
+      .topbar .wrap { padding-block: 15px; }
+      .brand { font-size: 18px; gap: 8px; }
+      .grade { font-size: 14px; }
+      .hero { grid-template-columns: 1fr; gap: 0; padding-block: 34px 26px; }
+      .symbols { display: none; }
+      .guide { display: block; padding: 16px 18px; margin-bottom: 28px; }
+      .guide strong { display: block; margin-bottom: 4px; }
+      .questions { grid-template-columns: 1fr; gap: 18px; }
+      .card { padding: 23px; }
+      .section-title { align-items: center; }
+      .section-title p { font-size: 14px; }
+    }
+    @media (max-width: 380px) {
+      .topbar .wrap { flex-wrap: wrap; gap: 4px; }
+      .actions { flex-direction: column; }
+      .toggle { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) { .toggle { transition: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">＋</span>小小數學家</div>
+      <nav class="grade" aria-label="學習導覽"><a href="./index.html">學習首頁</a> · <a href="./idioms.html">成語小書房</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">生活中的數學練習・第二回</p>
+        <h1 id="page-title">換個情境，<br>再想一想。</h1>
+        <p class="intro">讀懂題目，想想「要求什麼」和「要先算什麼」。<br>準備好了，再打開算式與解說，看看自己的想法！</p>
+      </div>
+      <div class="symbols" aria-hidden="true"><span>＋</span><span>－</span><span>×</span><span>÷</span></div>
+    </section>
+    <aside class="guide"><strong>解題小提醒</strong><span>先找出數量關係，再列合併算式。<br>乘法依「每份的量 × 份數＝總量」列式：前面是被乘數，後面是乘數。例如一枝筆5元，買3枝，列成5×3＝15（元）。<br>計算時，先算括號裡的，再算乘除，最後算加減；只有乘除或只有加減時，由左到右算。</span></aside>
+    <nav class="practice-nav" aria-label="四則運算練習回次"><a href="./arithmetic.html">練習（一）</a><a href="./arithmetic-2.html" aria-current="page">練習（二）</a></nav>
+    <div class="section-title"><h2>應用題練習（二）</h2><p>共 10 題・慢慢想，沒關係</p></div>
+    <noscript><p>請開啟瀏覽器的 JavaScript，才能使用展開算式與解說的按鈕。</p></noscript>
+    <section class="questions" aria-label="四則運算應用題">
+      <article class="card" aria-labelledby="q1">
+        <div class="card-head"><span class="number">01</span><h3 id="q1">買種子</h3></div>
+        <p class="question">5包相同的種子賣150元，每包價錢相同，買8包需要多少錢？</p>
+        <div class="actions"><button type="button" class="toggle" aria-expanded="false" aria-controls="answer1" data-kind="answer">打開正確算式</button><button type="button" class="toggle secondary" aria-expanded="false" aria-controls="explain1" data-kind="explanation">打開解說</button></div>
+        <div id="answer1" class="panel" hidden><h4>正確算式</h4><p class="formula">（150÷5）×8＝240（元）</p></div>
+        <div id="explain1" class="panel explanation" hidden><h4>先了解數量關係</h4><p>總金額＝每包的價錢×購買的包數，所以要先算出一包多少錢。</p><ol class="steps"><li>每包的價錢＝5包的總價÷包數：150÷5＝30（元），表示每包30元。</li><li>總金額＝每包的價錢×購買的包數：30×8＝240（元）。30是每包的價錢，8是購買的包數。</li></ol></div>
+      </article>
+      <article class="card" aria-labelledby="q2">
+        <div class="card-head"><span class="number">02</span><h3 id="q2">分闖關卡</h3></div>
+        <p class="question">共有54位學生參加闖關，每組9人。老師把48張闖關卡平均分給各組，每組可以分到幾張？</p>
+        <div class="actions"><button type="button" class="toggle" aria-expanded="false" aria-controls="answer2" data-kind="answer">打開正確算式</button><button type="button" class="toggle secondary" aria-expanded="false" aria-controls="explain2" data-kind="explanation">打開解說</button></div>
+        <div id="answer2" class="panel" hidden><h4>正確算式</h4><p class="formula">48÷（54÷9）＝8（張）</p></div>
+        <div id="explain2" class="panel explanation" hidden><h4>先了解數量關係</h4><p>每組的卡片張數＝卡片總張數÷組數，所以要先算出分成幾組。</p><ol class="steps"><li>組數＝學生總人數÷每組人數：54÷9＝6（組），表示每9人一組，共分成6組。</li><li>每組的卡片張數＝卡片總張數÷組數：48÷6＝8（張），表示48張平均分給6組，每組8張。</li></ol></div>
+      </article>
+      <article class="card" aria-labelledby="q3">
+        <div class="card-head"><span class="number">03</span><h3 id="q3">美勞課的色紙</h3></div>
+        <p class="question">上午有24人、下午有18人上美勞課，每人需要6張色紙，兩個時段共需要幾張？</p>
+        <div class="actions"><button type="button" class="toggle" aria-expanded="false" aria-controls="answer3" data-kind="answer">打開正確算式</button><button type="button" class="toggle secondary" aria-expanded="false" aria-controls="explain3" data-kind="explanation">打開解說</button></div>
+        <div id="answer3" class="panel" hidden><h4>正確算式</h4><p class="formula">6×（24＋18）＝252（張）</p></div>
+        <div id="explain3" class="panel explanation" hidden><h4>先了解數量關係</h4><p>色紙總張數＝每人需要的張數×總人數，所以要先算出兩個時段共有幾人。</p><ol class="steps"><li>總人數＝上午人數＋下午人數：24＋18＝42（人）。</li><li>色紙總張數＝每人需要的張數×總人數：6×42＝252（張）。6是每人需要的張數，42是總人數。</li></ol></div>
+      </article>
+      <article class="card" aria-labelledby="q4">
+        <div class="card-head"><span class="number">04</span><h3 id="q4">麵包裝袋</h3></div>
+        <p class="question">麵包店做了72個麵包，留下12個當試吃品，其餘每4個裝成一袋，可以裝成幾袋？</p>
+        <div class="actions"><button type="button" class="toggle" aria-expanded="false" aria-controls="answer4" data-kind="answer">打開正確算式</button><button type="button" class="toggle secondary" aria-expanded="false" aria-controls="explain4" data-kind="explanation">打開解說</button></div>
+        <div id="answer4" class="panel" hidden><h4>正確算式</h4><p class="formula">（72－12）÷4＝15（袋）</p></div>
+        <div id="explain4" class="panel explanation" hidden><h4>先了解數量關係</h4><p>袋數＝可裝袋的麵包個數÷每袋的個數，所以要先扣掉留下試吃的麵包。</p><ol class="steps"><li>可裝袋的個數＝做好的個數－留下的個數：72－12＝60（個）。</li><li>袋數＝可裝袋的個數÷每袋的個數：60÷4＝15（袋），表示60個麵包，每4個裝一袋，可以裝15袋。</li></ol></div>
+      </article>
+      <article class="card" aria-labelledby="q5">
+        <div class="card-head"><span class="number">05</span><h3 id="q5">收集紙鶴</h3></div>
+        <p class="question">每盒有9隻紙鶴，共有8盒，另外還有15隻沒有裝盒，全部共有幾隻紙鶴？</p>
+        <div class="actions"><button type="button" class="toggle" aria-expanded="false" aria-controls="answer5" data-kind="answer">打開正確算式</button><button type="button" class="toggle secondary" aria-expanded="false" aria-controls="explain5" data-kind="explanation">打開解說</button></div>
+        <div id="answer5" class="panel" hidden><h4>正確算式</h4><p class="formula">9×8＋15＝87（隻）</p></div>
+        <div id="explain5" class="panel explanation" hidden><h4>先了解數量關係</h4><p>紙鶴總隻數＝盒內的總隻數＋沒有裝盒的隻數，所以要先算出8盒有幾隻。</p><ol class="steps"><li>盒內的總隻數＝每盒的隻數×盒數：9×8＝72（隻）。9是每盒的隻數，8是盒數。</li><li>紙鶴總隻數＝盒內的總隻數＋沒有裝盒的隻數：72＋15＝87（隻）。</li></ol></div>
+      </article>
+      <article class="card" aria-labelledby="q6">
+        <div class="card-head"><span class="number">06</span><h3 id="q6">買故事書</h3></div>
+        <p class="question">小安有560元，買了6本故事書，每本45元，買完後還剩下多少元？</p>
+        <div class="actions"><button type="button" class="toggle" aria-expanded="false" aria-controls="answer6" data-kind="answer">打開正確算式</button><button type="button" class="toggle secondary" aria-expanded="false" aria-controls="explain6" data-kind="explanation">打開解說</button></div>
+        <div id="answer6" class="panel" hidden><h4>正確算式</h4><p class="formula">560－45×6＝290（元）</p></div>
+        <div id="explain6" class="panel explanation" hidden><h4>先了解數量關係</h4><p>剩下的錢＝原有的錢－買書的總金額，所以要先算出6本書花了多少錢。</p><ol class="steps"><li>買書的總金額＝每本的價錢×本數：45×6＝270（元）。45是每本的價錢，6是購買的本數。</li><li>剩下的錢＝原有的錢－買書的總金額：560－270＝290（元）。</li></ol></div>
+      </article>
+      <article class="card" aria-labelledby="q7">
+        <div class="card-head"><span class="number">07</span><h3 id="q7">校外教學的飲水</h3></div>
+        <p class="question">原本有48位學生報名校外教學，其中6人取消參加。實際參加的學生每人準備2瓶水，共需要幾瓶水？</p>
+        <div class="actions"><button type="button" class="toggle" aria-expanded="false" aria-controls="answer7" data-kind="answer">打開正確算式</button><button type="button" class="toggle secondary" aria-expanded="false" aria-controls="explain7" data-kind="explanation">打開解說</button></div>
+        <div id="answer7" class="panel" hidden><h4>正確算式</h4><p class="formula">2×（48－6）＝84（瓶）</p></div>
+        <div id="explain7" class="panel explanation" hidden><h4>先了解數量關係</h4><p>水的總瓶數＝每人需要的瓶數×實際參加人數，所以要先算出實際有幾人參加。</p><ol class="steps"><li>實際參加人數＝報名人數－取消人數：48－6＝42（人）。</li><li>水的總瓶數＝每人需要的瓶數×實際參加人數：2×42＝84（瓶）。2是每人需要的瓶數，42是實際參加人數。</li></ol></div>
+      </article>
+      <article class="card" aria-labelledby="q8">
+        <div class="card-head"><span class="number">08</span><h3 id="q8">剪彩帶</h3></div>
+        <p class="question">有5條彩帶，每條長8公尺。把每條彩帶都剪成每段4公尺，可以得到幾段彩帶？</p>
+        <div class="actions"><button type="button" class="toggle" aria-expanded="false" aria-controls="answer8" data-kind="answer">打開正確算式</button><button type="button" class="toggle secondary" aria-expanded="false" aria-controls="explain8" data-kind="explanation">打開解說</button></div>
+        <div id="answer8" class="panel" hidden><h4>正確算式</h4><p class="formula">（8×5）÷4＝10（段）</p></div>
+        <div id="explain8" class="panel explanation" hidden><h4>先了解數量關係</h4><p>段數＝彩帶總長度÷每段長度，所以要先算出5條彩帶共長幾公尺。每條8公尺能剛好分成4公尺的小段，不會有剩餘。</p><ol class="steps"><li>彩帶總長度＝每條長度×條數：8×5＝40（公尺）。8是每條的長度，5是條數。</li><li>段數＝彩帶總長度÷每段長度：40÷4＝10（段），表示每段4公尺，全部可以剪成10段。</li></ol></div>
+      </article>
+      <article class="card" aria-labelledby="q9">
+        <div class="card-head"><span class="number">09</span><h3 id="q9">整理圖書</h3></div>
+        <p class="question">圖書館有72本故事書和48本科學書，將這些書平均放在6個書架上，每個書架放幾本？</p>
+        <div class="actions"><button type="button" class="toggle" aria-expanded="false" aria-controls="answer9" data-kind="answer">打開正確算式</button><button type="button" class="toggle secondary" aria-expanded="false" aria-controls="explain9" data-kind="explanation">打開解說</button></div>
+        <div id="answer9" class="panel" hidden><h4>正確算式</h4><p class="formula">（72＋48）÷6＝20（本）</p></div>
+        <div id="explain9" class="panel explanation" hidden><h4>先了解數量關係</h4><p>每個書架的本數＝書的總本數÷書架數，所以要先算出兩種書共有幾本。</p><ol class="steps"><li>書的總本數＝故事書本數＋科學書本數：72＋48＝120（本）。</li><li>每個書架的本數＝書的總本數÷書架數：120÷6＝20（本），表示120本書平均放在6個書架上，每個書架20本。</li></ol></div>
+      </article>
+      <article class="card" aria-labelledby="q10">
+        <div class="card-head"><span class="number">10</span><h3 id="q10">買優惠門票</h3></div>
+        <p class="question">展覽門票每張原價120元，現在每張便宜30元，買6張需要多少錢？</p>
+        <div class="actions"><button type="button" class="toggle" aria-expanded="false" aria-controls="answer10" data-kind="answer">打開正確算式</button><button type="button" class="toggle secondary" aria-expanded="false" aria-controls="explain10" data-kind="explanation">打開解說</button></div>
+        <div id="answer10" class="panel" hidden><h4>正確算式</h4><p class="formula">（120－30）×6＝540（元）</p></div>
+        <div id="explain10" class="panel explanation" hidden><h4>先了解數量關係</h4><p>總金額＝每張優惠後的價錢×張數，所以要先算出一張門票優惠後多少錢。</p><ol class="steps"><li>每張優惠後的價錢＝每張原價－每張優惠金額：120－30＝90（元），表示每張90元。</li><li>總金額＝每張優惠後的價錢×張數：90×6＝540（元）。90是每張優惠後的價錢，6是購買的張數。</li></ol></div>
+      </article>
+    </section>
+  </main>
+  <footer class="wrap">每天練習一點點，把數量關係想清楚。</footer>
+  <script>
+    document.querySelectorAll('.toggle').forEach((button) => {
+      button.addEventListener('click', () => {
+        const panel = document.getElementById(button.getAttribute('aria-controls'));
+        const expanded = button.getAttribute('aria-expanded') === 'true';
+        panel.hidden = expanded;
+        button.setAttribute('aria-expanded', String(!expanded));
+        const label = button.dataset.kind === 'answer' ? '正確算式' : '解說';
+        button.textContent = (expanded ? '打開' : '收合') + label;
+      });
+    });
+  </script>
+</body>
+</html>

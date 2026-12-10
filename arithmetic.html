@@ -50,6 +50,11 @@
     .panel .formula { font-size: 20px; font-weight: 750; line-height: 1.8; }
     .panel .steps { margin: 10px 0 0; padding-left: 1.5em; font-size: 17px; }
     .panel .steps li + li { margin-top: 8px; }
+    .practice-nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 26px; }
+    .practice-nav a { padding: 9px 18px; border: 1px solid #aac7b9; border-radius: 10px; background: #fff; color: var(--green); text-decoration: none; font-size: 16px; font-weight: 650; }
+    .practice-nav a[aria-current="page"] { background: var(--green); border-color: var(--green); color: #fff; }
+    .practice-nav a:hover { background: #e4efe8; color: var(--ink); }
+    .practice-nav a:focus-visible { outline: 3px solid #b57b0a; outline-offset: 4px; }
     [hidden] { display: none !important; }
     footer { padding-block: 42px 32px; color: var(--muted); text-align: center; font-size: 15px; }
     noscript p { padding: 16px; border: 1px solid var(--line); background: #fff8e7; }
@@ -92,7 +97,8 @@
       <div class="symbols" aria-hidden="true"><span>＋</span><span>－</span><span>×</span><span>÷</span></div>
     </section>
     <aside class="guide"><strong>解題小提醒</strong><span>先找出數量關係，再列合併算式。<br>乘法依「每份的量 × 份數＝總量」列式：前面是被乘數，後面是乘數。例如一枝筆5元，買3枝，列成5×3＝15（元）。<br>計算時，先算括號裡的，再算乘除，最後算加減；只有乘除或只有加減時，由左到右算。</span></aside>
-    <div class="section-title"><h2>應用題練習</h2><p>共 10 題・慢慢想，沒關係</p></div>
+    <nav class="practice-nav" aria-label="四則運算練習回次"><a href="./arithmetic.html" aria-current="page">練習（一）</a><a href="./arithmetic-2.html">練習（二）</a></nav>
+    <div class="section-title"><h2>應用題練習（一）</h2><p>共 10 題・慢慢想，沒關係</p></div>
     <noscript><p>請開啟瀏覽器的 JavaScript，才能使用展開算式與解說的按鈕。</p></noscript>
     <section class="questions" aria-label="四則運算應用題">
       <article class="card" aria-labelledby="q1">

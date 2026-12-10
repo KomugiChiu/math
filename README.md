@@ -6,9 +6,12 @@
 
 ## 國小四年級四則運算
 
-繁體中文數學應用題練習網頁，共 10 題。先找出數量關係，再列出合併算式。
+繁體中文數學應用題練習網頁，共兩回，每回 10 題，合計 20 題。先找出數量關係，再列出合併算式；乘法依「每份的量 × 份數」排列。
 
-線上練習：**<https://komugichiu.github.io/study/arithmetic.html>**
+線上練習：
+
+- [練習（一）](https://komugichiu.github.io/study/arithmetic.html)
+- [練習（二）](https://komugichiu.github.io/study/arithmetic-2.html)
 
 每題有兩個獨立按鈕：
 
@@ -27,6 +30,7 @@
 
 - `index.html`：學習首頁，國語與數學分區陳列。
 - `arithmetic.html`：四則運算練習，包含所有題目、樣式與互動程式。
+- `arithmetic-2.html`：第二回四則運算練習，10 題全新應用題，含數量關係與分步解說。
 - `idioms.html`：四上第 7～12 課成語。
 - `idioms-grade4b-1-6.html`：四下第 1～6 課成語。
 - `idioms-grade4b-7-12.html`：四下第 7～12 課成語。
