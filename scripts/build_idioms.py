@@ -180,7 +180,7 @@ if __name__ == '__main__':
     upper = json.loads((ROOT / 'data/idioms.json').read_text(encoding='utf-8'))
     lower = json.loads((ROOT / 'data/idioms-grade4b.json').read_text(encoding='utf-8'))
     build_page(upper, 'idioms.html', '上', 7, 12,
-               ' · <a class="back-link" href="./idioms-quiz-grade4a-7.html">第 7 課測驗</a>')
+               ' · <a class="back-link" href="./idioms-quiz-grade4a.html">四上成語測驗</a>')
     build_page(
         lower[:6], 'idioms-grade4b-1-6.html', '下', 1, 6,
         ' · <a class="back-link" href="./idioms-grade4b-7-12.html">四下 7～12 課</a>',
