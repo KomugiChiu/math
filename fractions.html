@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#51439a">
+  <meta name="description" content="國小四年級上學期數學：分數重點。真分數、假分數、帶分數互換，分數就是整數相除，分數數線，同分母比大小，分數乘法在幾年級。南一數學四上。">
+  <title>分數小書房｜四上分數重點</title>
+  <style>
+    :root { color-scheme: light; --ink: #28243c; --muted: #625f74; --purple: #51439a; --green: #17624f; --orange: #b45309; --border: #dfdce9; --tint: #efecfb; --green-tint: #e7f2ed; --amber-tint: #fef3c7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: #f7f7fc; color: var(--ink); font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 18px; line-height: 1.8; }
+    .wrap { width: min(1040px, calc(100% - 48px)); margin-inline: auto; }
+    .topbar { background: #fff; border-bottom: 1px solid var(--border); }
+    .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 800; }
+    .brand-icon { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 12px; background: var(--purple); color: #fff; font-size: 25px; }
+    .back { color: var(--purple); font-size: 16px; font-weight: 700; text-decoration: none; }
+    .hero { padding-block: 48px 24px; }
+    .eyebrow { color: var(--purple); font-size: 15px; font-weight: 750; letter-spacing: .08em; margin: 0 0 12px; }
+    h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.5; margin: 0 0 16px; }
+    h1 span { color: var(--purple); }
+    .intro { margin: 0; color: var(--muted); max-width: 720px; }
+    .key { display: inline-block; margin-top: 18px; padding: 12px 18px; border-radius: 12px; background: var(--amber-tint); color: #92400e; font-weight: 750; }
+    section.card { background: #fff; border: 1px solid var(--border); border-radius: 22px; padding: 32px; margin-top: 24px; box-shadow: 0 4px 16px #28243c04; }
+    h2 { font-size: 28px; line-height: 1.6; margin: 0 0 8px; }
+    h3 { font-size: 22px; margin: 24px 0 8px; }
+    p { margin: 0 0 12px; }
+    .muted { color: var(--muted); }
+    .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 18px; }
+    .mini { border: 1px solid var(--border); border-radius: 16px; padding: 22px; background: #fff; }
+    .mini.purple { background: var(--tint); border-color: #d9d2f2; }
+    .mini.green { background: var(--green-tint); border-color: #cbe3d6; }
+    .mini h3 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 17px; }
+    th, td { padding: 10px 12px; border: 1px solid var(--border); text-align: left; }
+    th { background: var(--tint); }
+    .warn { padding: 18px 20px; border-radius: 14px; background: #fef2f2; border: 1px solid #fecaca; margin-top: 16px; }
+    .warn strong { color: #991b1b; }
+    .lab { margin-top: 20px; padding: 22px; border-radius: 16px; background: #fbfbfe; border: 1px solid var(--border); }
+    .lab label { font-weight: 700; }
+    .lab input[type="number"] { width: 84px; padding: 8px 10px; font-size: 18px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; }
+    .lab input[type="range"] { flex: 1; min-width: 200px; accent-color: var(--purple); }
+    .lab button, .quiz button { cursor: pointer; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--purple); background: #fff; color: var(--purple); font-size: 16px; font-weight: 700; font-family: inherit; }
+    .lab button:hover, .quiz button:hover { background: var(--tint); }
+    .lab-result { margin-top: 14px; padding: 16px 18px; border-radius: 12px; background: var(--green-tint); font-size: 19px; font-weight: 750; }
+    .lab-result small { display: block; font-weight: 400; color: var(--muted); font-size: 16px; margin-top: 4px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0; }
+    .numberline { position: relative; height: 90px; margin: 28px 8px 8px; border-bottom: 3px solid var(--ink); }
+    .numberline .tick { position: absolute; bottom: 0; width: 2px; height: 14px; background: var(--ink); transform: translateX(-1px); }
+    .numberline .tick-label { position: absolute; bottom: -28px; transform: translateX(-50%); font-size: 15px; color: var(--muted); white-space: nowrap; }
+    .numberline .marker { position: absolute; bottom: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--purple); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--purple); transform: translate(-50%, 50%); }
+    .numberline .marker-label { position: absolute; bottom: 24px; transform: translateX(-50%); font-weight: 800; color: var(--purple); white-space: nowrap; background: #fff; padding: 2px 8px; border-radius: 8px; border: 1px solid var(--border); }
+    .quiz { display: grid; gap: 12px; margin-top: 16px; }
+    .quiz-item { border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .quiz-item p { margin: 0 0 10px; font-weight: 700; }
+    .answer { display: none; margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--green-tint); }
+    .answer.open { display: block; }
+    footer { padding-block: 34px; color: var(--muted); font-size: 14px; text-align: center; }
+    footer a { color: var(--purple); }
+    a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #b57b0a; outline-offset: 4px; }
+    @media (max-width: 660px) {
+      .wrap { width: calc(100% - 32px); }
+      section.card { padding: 24px 20px; }
+      .grid2 { grid-template-columns: 1fr; }
+      h2 { font-size: 25px; }
+      body { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="wrap"><div class="brand"><span class="brand-icon" aria-hidden="true">分</span>分數小書房</div><a class="back" href="./index.html">← 回學習小書房</a></div></header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">南一數學 四上 · 分數</p>
+      <h1 id="page-title">四上分數<br><span>重點整理</span></h1>
+      <p class="intro">四上的分數，重點不是加減法，加減是四下的事。四上是先把分數的「樣子」和「意思」弄清楚：會互換、會用分數表示除法、會在數線上找到分數。</p>
+      <p class="key">核心觀念：分數就是平分，分子是被分的數，分母是分的份數。</p>
+    </section>
+
+    <section class="card" aria-labelledby="types">
+      <h2 id="types">1. 真分數、假分數、帶分數</h2>
+      <table>
+        <thead><tr><th>種類</th><th>意思</th><th>例子</th></tr></thead>
+        <tbody>
+          <tr><td><strong>真分數</strong></td><td>分子比分母小，小於 1</td><td>2/3、5/8</td></tr>
+          <tr><td><strong>假分數</strong></td><td>分子大於或等於分母，大於或等於 1</td><td>7/3、5/5</td></tr>
+          <tr><td><strong>帶分數</strong></td><td>整數 + 真分數</td><td>2 1/3、1 1/4</td></tr>
+        </tbody>
+      </table>
+      <h3>假分數 ↔ 帶分數互換</h3>
+      <div class="grid2">
+        <div class="mini purple">
+          <h3>假分數 → 帶分數</h3>
+          <p><strong>分子 ÷ 分母，商是整數，餘數是分子，分母不變。</strong></p>
+          <p>7/3 = 2 1/3，因為 7 ÷ 3 = 2 餘 1</p>
+        </div>
+        <div class="mini green">
+          <h3>帶分數 → 假分數</h3>
+          <p><strong>分母 × 整數 + 分子，當新分子，分母不變。</strong></p>
+          <p>2 3/4 = 11/4，因為 4 × 2 + 3 = 11</p>
+        </div>
+      </div>
+      <div class="warn"><strong>最容易錯：</strong>換完把分母也改了，或把餘數當成整數。分母在互換時永遠不變。</div>
+
+      <div class="lab" aria-labelledby="converter-title">
+        <h3 id="converter-title">互換小工具：試著算算看</h3>
+        <p><label>假分數 <input type="number" id="imp-num" value="7" min="1"> / <input type="number" id="imp-den" value="3" min="1"></label>
+        <button type="button" id="to-mixed">換成帶分數</button></p>
+        <div class="lab-result" id="mixed-result" role="status">7/3 = 2 1/3<small>7 ÷ 3 = 2 餘 1，分母不變</small></div>
+        <p style="margin-top:18px"><label>帶分數 <input type="number" id="mix-whole" value="2" min="0"> 又 <input type="number" id="mix-num" value="3" min="0"> / <input type="number" id="mix-den" value="4" min="1"></label>
+        <button type="button" id="to-improper">換成假分數</button></p>
+        <div class="lab-result" id="improper-result" role="status">2 3/4 = 11/4<small>4 × 2 + 3 = 11，分母不變</small></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="divide">
+      <h2 id="divide">2. 分數就是整數相除</h2>
+      <p>在平分和測量的情境裡，分數就是整數相除的結果。</p>
+      <table>
+        <thead><tr><th>情境</th><th>算式</th><th>每份是多少</th></tr></thead>
+        <tbody>
+          <tr><td>3 條繩子平分給 4 個人</td><td>3 ÷ 4</td><td>3/4 條</td></tr>
+          <tr><td>2 公升平分裝成 5 瓶</td><td>2 ÷ 5</td><td>2/5 公升</td></tr>
+          <tr><td>1 個披薩平分給 3 個人</td><td>1 ÷ 3</td><td>1/3 個</td></tr>
+        </tbody>
+      </table>
+      <p><strong>被分的數當分子，平分的人數（或份數）當分母</strong>，不要寫反。3 ÷ 4 是 3/4，不是 4/3。</p>
+      <p class="muted">還有一個要記的：1 = 2/2 = 3/3 = 4/4 = 5/5，分子和分母一樣大，分數就是 1。</p>
+    </section>
+
+    <section class="card" aria-labelledby="line">
+      <h2 id="line">3. 分數數線</h2>
+      <p>分母是幾，0 到 1 就要分成幾等分，一格就是 1/幾。數到第幾格，就是幾分之幾。</p>
+      <div class="lab">
+        <div class="controls">
+          <label for="den">分母</label>
+          <input type="range" id="den" min="2" max="8" step="1" value="4">
+          <output id="den-out" for="den">4</output>
+          <label for="num">分子（第幾格）</label>
+          <input type="range" id="num" min="0" max="16" step="1" value="5">
+          <output id="num-out" for="num">5</output>
+        </div>
+        <div class="numberline" id="numberline" aria-label="分數數線">
+          <div class="marker" id="marker"></div>
+          <div class="marker-label" id="marker-label">5/4</div>
+        </div>
+        <div class="lab-result" id="line-result" role="status">5/4 = 1 1/4<small>在 1 和 2 之間，1 後面再數 1 格</small></div>
+        <p class="muted">提醒：數格子時從 0 開始數，不要從 1 開始數；1 1/4 在 1 的後面，不是 1 和 2 的中間。</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="compare">
+      <h2 id="compare">4. 同分母比大小</h2>
+      <p>分母一樣，分子越大，分數越大。</p>
+      <p><strong>5/8 &gt; 3/8</strong>，因為都是把一樣大的東西分成 8 份，拿 5 份比拿 3 份多。</p>
+      <p>如果有一個是假分數或帶分數，先換成一樣再比：5/4 = 1 1/4，所以 5/4 和 1 1/4 是一樣大。</p>
+      <div class="warn"><strong>最容易錯：</strong>分母不一樣時，不能直接比分子。1/2 和 1/4，分母不同，要先用等值分數或數線來比，那是四下才正式教的。</div>
+    </section>
+
+    <section class="card" aria-labelledby="multiply">
+      <h2 id="multiply">5. 分數乘法在幾年級？</h2>
+      <p>四上沒有正式的「分數乘法」，只有一個看起來像乘法的前身：<strong>分數的整數倍</strong>。</p>
+      <table>
+        <thead><tr><th>年級</th><th>教什麼</th><th>例子</th></tr></thead>
+        <tbody>
+          <tr><td><strong>四年級</strong></td><td>分數的整數倍，用連加來想</td><td>3 × 2/5 = 2/5 + 2/5 + 2/5 = 6/5</td></tr>
+          <tr><td><strong>五年級</strong></td><td>整數 × 分數、分數 × 整數</td><td>3 × 1/7，帶分數要先化成假分數</td></tr>
+          <tr><td><strong>六年級</strong></td><td>分數 × 分數</td><td>1/2 × 1/3 = 1/6，分子乘分子、分母乘分母</td></tr>
+        </tbody>
+      </table>
+      <p>分數的整數倍：<strong>分母不變，只把分子乘上整數</strong>。4 × 3/8 = 12/8 = 1 1/2，不要把分母也乘了。</p>
+      <p class="muted">四下才正式教同分母分數的加減、等值分數；異分母加減和通分是五年級的內容。四上先不用算 1/2 + 1/4 這種題目。</p>
+    </section>
+
+    <section class="card" aria-labelledby="quiz">
+      <h2 id="quiz">6. 小測驗：想一想再看答案</h2>
+      <div class="quiz">
+        <div class="quiz-item"><p>1. 7/3 換成帶分數是多少？</p><button type="button" aria-expanded="false">看答案</button><div class="answer">2 1/3。7 ÷ 3 = 2 餘 1，分母不變。</div></div>
+        <div class="quiz-item"><p>2. 2 3/4 換成假分數是多少？</p><button type="button" aria-expanded="false">看答案</button><div class="answer">11/4。4 × 2 + 3 = 11，分母不變。</div></div>
+        <div class="quiz-item"><p>3. 3 條繩子平分給 4 個人，每人是幾條？</p><button type="button" aria-expanded="false">看答案</button><div class="answer">3/4 條。3 ÷ 4 = 3/4，被分的 3 當分子，平分的 4 當分母。</div></div>
+        <div class="quiz-item"><p>4. 分母是 4 的數線，數到第 5 格是幾分之幾？</p><button type="button" aria-expanded="false">看答案</button><div class="answer">5/4 = 1 1/4。在 1 和 2 之間，1 後面再數 1 格。</div></div>
+        <div class="quiz-item"><p>5. 5/8 和 3/8，哪一個比較大？</p><button type="button" aria-expanded="false">看答案</button><div class="answer">5/8 比較大。分母一樣，分子越大，分數越大。</div></div>
+        <div class="quiz-item"><p>6. 3 × 2/5 等於多少？</p><button type="button" aria-expanded="false">看答案</button><div class="answer">6/5 = 1 1/5。想成 3 個 2/5 加起來，分母不變，分子 2 × 3 = 6。</div></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">分數小書房 · 南一數學四上 · <a href="./index.html">回學習小書房首頁</a> · <a href="./triangles.html">三角形小書房</a></footer>
+  <script>
+    (function () {
+      function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+      function mixedText(num, den) {
+        if (num < den) return num + '/' + den;
+        var w = Math.floor(num / den), r = num % den;
+        return r === 0 ? String(w) : w + ' ' + r + '/' + den;
+      }
+      var impNum = document.getElementById('imp-num');
+      var impDen = document.getElementById('imp-den');
+      var mixedResult = document.getElementById('mixed-result');
+      document.getElementById('to-mixed').addEventListener('click', function () {
+        var n = Number(impNum.value), d = Number(impDen.value);
+        if (!d || n < 0 || d < 0) { mixedResult.innerHTML = '請輸入大於 0 的分母'; return; }
+        var w = Math.floor(n / d), r = n % d;
+        mixedResult.innerHTML = n + '/' + d + ' = ' + mixedText(n, d) + '<small>' + n + ' ÷ ' + d + ' = ' + w + ' 餘 ' + r + '，分母不變</small>';
+      });
+      var mixWhole = document.getElementById('mix-whole');
+      var mixNum = document.getElementById('mix-num');
+      var mixDen = document.getElementById('mix-den');
+      var improperResult = document.getElementById('improper-result');
+      document.getElementById('to-improper').addEventListener('click', function () {
+        var w = Number(mixWhole.value), n = Number(mixNum.value), d = Number(mixDen.value);
+        if (!d || w < 0 || n < 0 || d < 0) { improperResult.innerHTML = '請輸入大於 0 的分母'; return; }
+        var top = d * w + n;
+        improperResult.innerHTML = w + ' ' + n + '/' + d + ' = ' + top + '/' + d + '<small>' + d + ' × ' + w + ' + ' + n + ' = ' + top + '，分母不變</small>';
+      });
+      var den = document.getElementById('den');
+      var num = document.getElementById('num');
+      var denOut = document.getElementById('den-out');
+      var numOut = document.getElementById('num-out');
+      var line = document.getElementById('numberline');
+      var marker = document.getElementById('marker');
+      var markerLabel = document.getElementById('marker-label');
+      var lineResult = document.getElementById('line-result');
+      function drawLine() {
+        var d = Number(den.value), n = Number(num.value);
+        denOut.textContent = d; numOut.textContent = n;
+        num.max = d * 2;
+        if (n > d * 2) { n = d * 2; num.value = n; numOut.textContent = n; }
+        line.querySelectorAll('.tick, .tick-label').forEach(function (e) { e.remove(); });
+        for (var i = 0; i <= d * 2; i++) {
+          var pct = (i / (d * 2)) * 100;
+          var tick = document.createElement('div'); tick.className = 'tick'; tick.style.left = pct + '%'; line.appendChild(tick);
+          var lab = document.createElement('div'); lab.className = 'tick-label'; lab.style.left = pct + '%';
+          lab.textContent = (i % d === 0) ? String(i / d) : ''; line.appendChild(lab);
+        }
+        var pos = (n / (d * 2)) * 100;
+        marker.style.left = pos + '%';
+        markerLabel.style.left = pos + '%';
+        markerLabel.textContent = n + '/' + d;
+        lineResult.innerHTML = n + '/' + d + ' = ' + mixedText(n, d) + '<small>' + (n <= d ? '在 0 和 1 之間' : n === d ? '剛好是 1' : '在 ' + Math.floor(n / d) + ' 和 ' + (Math.floor(n / d) + 1) + ' 之間') + '</small>';
+      }
+      den.addEventListener('input', drawLine);
+      num.addEventListener('input', drawLine);
+      drawLine();
+      document.querySelectorAll('.quiz button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var a = b.nextElementSibling;
+          var open = a.classList.toggle('open');
+          b.setAttribute('aria-expanded', open ? 'true' : 'false');
+          b.textContent = open ? '收起答案' : '看答案';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
